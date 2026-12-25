@@ -50,10 +50,10 @@ namespace ChitoseGame.Editor
             };
             city.stations = new List<StationDefinition>
             {
-                Station("jr-osatsu", "station-osatsu", 51, .3f, 1, 5, TrainNote),
-                Station("jr-chitose", "station-chitose", 152, .8f, 2, 15, TrainNote),
-                Station("jr-minami", "station-minami", 168, .5f, 1, 8, TrainNote),
-                Station("jr-airport", "station-airport", 76, .9f, 5, 30, TrainNote),
+                Station("jr-osatsu", "station-osatsu", 51, .3f, 1, 5, 5, TrainNote),
+                Station("jr-chitose", "station-chitose", 152, .8f, 2, 15, 10, TrainNote),
+                Station("jr-minami", "station-minami", 168, .5f, 1, 8, 10, TrainNote),
+                Station("jr-airport", "station-airport", 76, .9f, 5, 30, 18, TrainNote),
             };
             city.stages = new List<StageDefinition>
             {
@@ -75,7 +75,7 @@ namespace ChitoseGame.Editor
         static FacilityDefinition Facility(string id, string name, FacilityType type, string area, double lat, double lon, string source) =>
             new FacilityDefinition { id = id, displayName = name, type = type, areaId = area, latitude = lat, longitude = lon, source = source };
 
-        static StationDefinition Station(string id, string facility, int trains, float chance, int min, int max, string note) =>
-            new StationDefinition { id = id, facilityId = facility, trainsPerDay = trains, arrivalChance = chance, minArrivals = min, maxArrivals = max, note = note };
+        static StationDefinition Station(string id, string facility, int trains, float chance, int min, int max, int taxis, string note) =>
+            new StationDefinition { id = id, facilityId = facility, trainsPerDay = trains, arrivalChance = chance, minArrivals = min, maxArrivals = max, waitingTaxis = taxis, note = note };
     }
 }

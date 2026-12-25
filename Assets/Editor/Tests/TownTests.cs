@@ -94,6 +94,37 @@ namespace ChitoseGame.Editor
             one.Advance(plan, result, 1);
             Check(one.buses.Count == plan.areas.Sum(a => city.Area(a.areaId).BusesNeeded(a.busesPerHour)) && one.buses.Count > needed, "本数を増やすとバスが増える");
 
+            // タクシー：だれも乗らなければ、駅に決めた台数が待ち、残りは空車で町中を走る。
+            var idle = JsonUtility.FromJson<TurnResult>(JsonUtility.ToJson(result));
+            foreach (var a in idle.areas) a.taxiRiders = 0;
+            var stands = city.stations.Select(s => s.waitingTaxis).ToArray();
+            int Out(TownTraffic t) => stands.Sum() - Enumerable.Range(0, stands.Length).Sum(t.TaxisWaitingAt);
+            var calm = new TownTraffic(city, paths, 7);
+            for (int i = 0; i < 300; i++)
+            {
+                calm.Advance(game.State, idle, 1);
+                for (int s = 0; s < stands.Length; s++) Check(calm.TaxisWaitingAt(s) == stands[s], "だれも乗らないときの駅の台数");
+                Check(calm.taxis.Count(t => !t.Waiting) == city.taxiCount - stands.Sum() && calm.taxis.All(t => !t.occupied), "残りは空車で町中を走る");
+            }
+            // 利用があれば駅から出て、利用がなくなれば全部の駅で元の台数に戻る。
+            int most = 0;
+            var went = new bool[stands.Length];
+            for (int i = 0; i < 300; i++)
+            {
+                calm.Advance(game.State, result, 1);
+                most = Mathf.Max(most, Out(calm));
+                for (int s = 0; s < stands.Length; s++) went[s] |= calm.TaxisWaitingAt(s) < stands[s];
+            }
+            Check(went.All(w => w), "どの駅からもタクシーが出ていく");
+            Debug.Log("駅を離れているタクシー：最大" + most + "台");
+            for (int i = 0; i < 90; i++) calm.Advance(game.State, idle, 1);
+            Check(Out(calm) == 0, "客を降ろすと駅へ戻る");
+            for (int n = 0; n <= city.taxiCount; n++)
+            {
+                var share = TownTraffic.ShareTaxis(city, n);
+                Check(share.Sum() == n && Enumerable.Range(0, stands.Length).All(s => Mathf.Abs(share[s] - stands[s] * n / (float)city.taxiCount) < 1), "同じ割合で減らす");
+            }
+
             // 本数が多いほど、停留所で待つ人が減る。
             float few = Waiting(game.State), many = Waiting(plan);
             Check(few > many && many > 0, "本数を増やすと待つ人が減る（" + few + "→" + many + "）");

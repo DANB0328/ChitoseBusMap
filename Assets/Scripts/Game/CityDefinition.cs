@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace ChitoseGame
@@ -89,6 +90,7 @@ namespace ChitoseGame
                 Require(s.trainsPerDay > 0 && s.arrivalChance >= 0 && s.arrivalChance <= 1, s.id + "：本数か確率が正しくありません");
                 Require(s.minArrivals >= 0 && s.maxArrivals >= s.minArrivals, s.id + "：降りる人数が正しくありません");
             }
+            Require(stations.TrueForAll(s => s.waitingTaxis >= 0) && stations.Sum(s => s.waitingTaxis) <= taxiCount, "駅で待つタクシーの合計が、タクシーの台数を超えています");
             foreach (var s in stages) RequireId(s.id);
             return errors;
         }
@@ -125,6 +127,7 @@ namespace ChitoseGame
         [Tooltip("6〜21時台に着く電車の本数（固定）")] public int trainsPerDay;
         [Range(0, 1), Tooltip("電車1本ごとに、市外から来た人が降りる確率")] public float arrivalChance;
         public int minArrivals, maxArrivals;
+        [Tooltip("だれも利用しないときに、駅で待っているタクシーの台数。残りは町中を走る")] public int waitingTaxis;
         [TextArea] public string note;
     }
 

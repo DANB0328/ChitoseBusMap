@@ -13,6 +13,8 @@ namespace ChitoseGame.UI
         const float NameZoom = 17; // これより拡大すると、停留所の名前も出す
         const float DetailZoom = 36; // これより拡大すると、施設の名前と停留所ごとの待つ人を出す
 
+        const int StandColumns = 6;
+
         readonly CityDefinition city;
         readonly TownIcons icons;
         readonly TownTraffic traffic;
@@ -21,6 +23,7 @@ namespace ChitoseGame.UI
         readonly List<VisualElement> buses = new List<VisualElement>(), taxis = new List<VisualElement>(), trains = new List<VisualElement>();
         readonly List<(Label label, float until, Vector2 world)> popups = new List<(Label, float, Vector2)>();
         readonly List<(VisualElement element, Vector2 world)> names = new List<(VisualElement, Vector2)>();
+        readonly int[] standing; // 駅ごとに、並べ終えたタクシーの数
         readonly List<Stop> stops = new List<Stop>();
         sealed class Stop { public string name; public Vector2 world; public VisualElement element, level; public Label caption; public int shown = -1; }
 
@@ -28,6 +31,7 @@ namespace ChitoseGame.UI
         {
             this.city = city;
             this.icons = icons;
+            standing = new int[city.stations.Count];
             traffic = new TownTraffic(city, TownPaths.Load(), seed);
             // 駅名（MapPanelが先に置く）より後ろに、施設と停留所を置く。
             places = new VisualElement();
@@ -64,10 +68,11 @@ namespace ChitoseGame.UI
             bool detail = zoom < DetailZoom;
 
             Resize(taxis, traffic.taxis.Count, "vehicle--taxi");
+            Array.Clear(standing, 0, standing.Length);
             for (int i = 0; i < taxis.Count; i++)
             {
                 var t = traffic.taxis[i];
-                Vehicle(taxis[i], icons.Taxi(t.occupied), icons.taxiWidth, toPanel(t.position), null, 0);
+                Vehicle(taxis[i], icons.Taxi(t.occupied), icons.taxiWidth, toPanel(t.position) + (t.Waiting ? Stand(standing[t.station]++, detail ? 58 : 42) : Vector2.zero), null, 0);
                 taxis[i].EnableInClassList("vehicle--empty", !t.occupied);
             }
             Resize(buses, traffic.buses.Count, "vehicle--bus");
@@ -105,6 +110,13 @@ namespace ChitoseGame.UI
         public int WaitingLevel(string areaId) => Congestion.WaitingLevel(traffic.BusiestStop(areaId));
 
         public static string TrainName(TrainType type) => type == TrainType.Local ? "各駅停車" : type == TrainType.Rapid ? "快速エアポート" : "特急";
+
+        /// <summary>駅で待つタクシーは、重ならないように駅名の下へ並べる。施設の名前も出ているときは、その下にする。</summary>
+        Vector2 Stand(int order, float top)
+        {
+            float width = (icons.taxiEmpty ? icons.taxiWidth : 12) + 2;
+            return new Vector2((order % StandColumns - (StandColumns - 1) / 2f) * width, top + order / StandColumns * width);
+        }
 
         void Popups(Func<Vector2, Vector2> toPanel)
         {
