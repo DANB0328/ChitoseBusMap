@@ -69,9 +69,9 @@ namespace ChitoseGame.UI
 
             Wide(Row("table__head", "評価", "見ていること", "次に試すこと"));
             Explain("公平性", "一番不便なエリアの満足度（1年の平均）", "点数の低いエリアの本数を増やす", e.Passed(e.fairness));
-            Explain("継続性", "時給と、運転手の人数（年度末）", "時給を上げて、辞める人を減らす", e.Passed(e.continuity));
+            Explain("継続性", "時給と、運転手の人数（年末）", "時給を上げて、辞める人を減らす", e.Passed(e.continuity));
             Explain("満足度", "本数・待ち時間・混みぐあい・運賃（1年の平均）", "利用者の多いエリアを便利にする", e.Passed(e.satisfaction));
-            Explain("財政", "年度末に残ったお金（" + UiParts.Yen(game.State.fundsYen) + "）", "運賃を見直し、使いすぎを減らす", e.Passed(e.finance));
+            Explain("財政", "年末に残ったお金（" + UiParts.Yen(game.State.fundsYen) + "）", "運賃を見直し、使いすぎを減らす", e.Passed(e.finance));
 
             var buttons = Buttons();
             var title = UiParts.Button(buttons, "タイトルへ", toTitle);

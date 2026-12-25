@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ChitoseCity
   m_EditorClassIdentifier: Assembly-CSharp::ChitoseGame.CityDefinition
   turnCount: 12
-  firstMonth: 4
+  firstMonth: 1
   serviceStartHour: 6
   serviceEndHour: 22
   driversPerVehicle: 2

@@ -16,7 +16,7 @@ namespace ChitoseGame
     {
         [Header("期間（1ターン＝1か月）")]
         public int turnCount = 12;
-        [Tooltip("1ターン目の月。仮の値")] public int firstMonth = 4;
+        [Tooltip("1ターン目の月。仮の値")] public int firstMonth = 1;
 
         [Header("運行時間（早番・遅番の2交代）")]
         public int serviceStartHour = 6;

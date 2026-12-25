@@ -20,7 +20,7 @@ namespace ChitoseGame
             foreach (var (name, fleet) in new[] { ("バス", game.State.bus), ("タクシー", game.State.taxi) })
                 if (fleet.wagePerHour < city.simulation.marketWage) tips.Add(name + "の時給が低く、運転手が辞めていきそうです。");
 
-            if (forecast.projectedFundsYen < 0) tips.Add("このままだと年度末にお金が足りません。運賃や時給を見直しましょう。");
+            if (forecast.projectedFundsYen < 0) tips.Add("このままだと年末にお金が足りません。運賃や時給を見直しましょう。");
             if (tips.Count == 0) tips.Add("よいバランスです。このまま進めてみましょう。");
             return tips;
         }

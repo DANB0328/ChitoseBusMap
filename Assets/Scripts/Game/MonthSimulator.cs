@@ -126,7 +126,7 @@ namespace ChitoseGame
             r.hasFairness = true;
             r.continuity = (Continuity(city, state.bus, r.busDriverChange) + Continuity(city, state.taxi, r.taxiDriverChange)) / 2;
 
-            // 今の赤字（黒字）が続いたとき、年度末に残るお金。0円ちょうどで合格点になる。
+            // 今の赤字（黒字）が続いたとき、年末に残るお金。0円ちょうどで合格点になる。
             long end = state.fundsYen + r.incomeYen - r.expenseYen;
             r.projectedFundsYen = end + (r.incomeYen - r.expenseYen) * (city.turnCount - state.turn);
             float pass = city.simulation.passScore, ratio = (float)r.projectedFundsYen / Mathf.Max(1, city.initialFundsYen);
