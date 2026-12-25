@@ -109,7 +109,7 @@ for layer in order:
     data=layers[layer];color=palette.get(layer,palette['roadEdge' if layer=='minorEdge' else 'road'])
     out.append(dict(name=layer,color=color,**data))
 result=dict(bounds=[*lo,*hi],origin=[LAT0,LON0],metersPerUnit=100,layers=out,landmarks=landmarks)
-(ROOT/'Assets/ChitoseMap/Resources/MapGeometry.json').write_text(json.dumps(result,separators=(',',':')),encoding='utf-8')
+(ROOT/'Assets/Resources/MapGeometry.json').write_text(json.dumps(result,separators=(',',':')),encoding='utf-8')
 (ROOT/'Data/chitose.projected.geojson').write_text(json.dumps(dict(type='FeatureCollection',features=features),ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 (ROOT/'Data/landmark_candidates.json').write_text(json.dumps(landmarks,ensure_ascii=False,indent=2),encoding='utf-8')
 stats=dict(source=source,features=dict(counts),layers=len(out),vertices=sum(len(x['vertices'])//2 for x in out),triangles=sum(len(x['triangles'])//3 for x in out),warnings=warnings,projection='Local equirectangular, R=6378137, latitude=42.835, longitude=141.73, 100 metres per Unity unit; X east Y north. GeoJSON is LOCAL, not WGS84.')

@@ -20,7 +20,7 @@ class GraphPolicyTests(unittest.TestCase):
         self.assertFalse(usable({'highway':'service','service':'parking_aisle'})[0])
     def test_real_source_segments(self):
         raw=json.loads((ROOT/'Data/Source/chitose.osm.json').read_text(encoding='utf-8'))
-        graph=json.loads((ROOT/'Assets/ChitoseMap/Resources/RoadGraph.json').read_text(encoding='utf-8'));ways={str(e['id']):e for e in raw['elements'] if e['type']=='way'}
+        graph=json.loads((ROOT/'Assets/Resources/RoadGraph.json').read_text(encoding='utf-8'));ways={str(e['id']):e for e in raw['elements'] if e['type']=='way'}
         for e in graph['edges']:
             way,index=e['id'].split(':');w=ways[way];i=int(index);self.assertTrue(usable(w['tags'])[0]);a,b=graph['nodes'][e['a']],graph['nodes'][e['b']]
             self.assertEqual([a['id'],b['id']],[str(w['nodes'][i]),str(w['nodes'][i+1])])

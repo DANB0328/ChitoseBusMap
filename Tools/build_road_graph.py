@@ -68,6 +68,6 @@ if __name__=='__main__':
     raw=json.loads(source.read_text(encoding='utf-8'));rules=json.loads(supp.read_text(encoding='utf-8'));bbox=json.loads((ROOT/'Data/Source/provenance.json').read_text())['bbox']
     graph,report=build(raw,rules,bbox)
     graph['version']=1;graph['fingerprint']=hashlib.sha256(source.read_bytes()+supp.read_bytes()+pathlib.Path(__file__).read_bytes()).hexdigest()
-    (ROOT/'Assets/ChitoseMap/Resources/RoadGraph.json').write_text(json.dumps(graph,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    (ROOT/'Assets/Resources/RoadGraph.json').write_text(json.dumps(graph,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     report.update(nodes=len(graph['nodes']),segments=len(graph['edges']),oneWaySegments=sum(e['forward']!=e['backward'] for e in graph['edges']),turnRestrictions=len(graph['restrictions']),fingerprint=graph['fingerprint'],coordinates='MapView.Project; XY east/north; 100m/unit. Do not merge by distance.')
     (ROOT/'Data/road_graph_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps(report,ensure_ascii=True,indent=2))

@@ -4,7 +4,7 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'Tools/.deps'))
 from shapely.geometry import shape,Polygon
 from shapely import constrained_delaunay_triangles
-d=json.loads((ROOT/'Assets/ChitoseMap/Resources/MapGeometry.json').read_text(encoding='utf-8'))
+d=json.loads((ROOT/'Assets/Resources/MapGeometry.json').read_text(encoding='utf-8'))
 raw=json.loads((ROOT/'Data/Source/chitose.osm.json').read_text(encoding='utf-8'))
 ids={(e['type'],e['id']) for e in raw['elements']}
 features=json.loads((ROOT/'Data/chitose.projected.geojson').read_text(encoding='utf-8'))['features']

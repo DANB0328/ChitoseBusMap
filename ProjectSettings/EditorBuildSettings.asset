@@ -6,10 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/ChitoseDepot/Scenes/Depot.unity
+    path: Assets/Scenes/Depot.unity
     guid: aaef7f27126f1bf4f8db8e621c43d53d
   - enabled: 1
-    path: Assets/ChitoseMap/Scenes/ChitoseMap.unity
+    path: Assets/Scenes/ChitoseMap.unity
     guid: 3653e950e3ab9754985f2c4d7fde5bbe
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
