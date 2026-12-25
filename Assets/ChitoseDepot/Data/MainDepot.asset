@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f0e2c50bccde8742bd3a8af5b78cf9a, type: 3}
+  m_Name: MainDepot
+  m_EditorClassIdentifier: Assembly-CSharp::ChitoseDepot.DepotDefinition
+  depotId: chitose-main
+  displayName: "\u5343\u6B73\u4E2D\u592E\u55B6\u696D\u6240"
+  sceneName: Depot
+  latitude: 42.824
+  longitude: 141.649
+  parcels:
+  - parcelId: main-yard
+    localBounds:
+      serializedVersion: 2
+      x: -19
+      y: -16
+      width: 36
+      height: 32
+    initiallyUnlocked: 1
+    futurePriceYen: 0
+  - parcelId: east-expansion
+    localBounds:
+      serializedVersion: 2
+      x: 17
+      y: -15
+      width: 8
+      height: 29
+    initiallyUnlocked: 0
+    futurePriceYen: 0
+  facilities:
+  - facilityId: dispatch-pc-desk
+    prefab: {fileID: 4802165381947251789, guid: ca722b872981a9f46bd5bc6f047cd2e5, type: 3}
+    localPosition: {x: 0, y: 11}
+  - facilityId: reception-desk
+    prefab: {fileID: 4802165381947251789, guid: ca722b872981a9f46bd5bc6f047cd2e5, type: 3}
+    localPosition: {x: -8.6, y: 10.7}
+  - facilityId: lounge-sofa
+    prefab: {fileID: 8338475553131795456, guid: ea42d2dc7255bbf4f80ba16777392ddd, type: 3}
+    localPosition: {x: 8.1, y: 11}
+  - facilityId: office-plant
+    prefab: {fileID: 4045504877046063162, guid: 5fe6571ef38ba31439527d0b5333fff5, type: 3}
+    localPosition: {x: -11.4, y: 6.2}
+  - facilityId: lounge-plant
+    prefab: {fileID: 4045504877046063162, guid: 5fe6571ef38ba31439527d0b5333fff5, type: 3}
+    localPosition: {x: 11.4, y: 6.3}
+  parking:
+  - slotId: parking-01
+    localPosition: {x: -11, y: -8}
+    heading: 0
+  - slotId: parking-02
+    localPosition: {x: -5, y: -8}
+    heading: 0
+  - slotId: parking-03
+    localPosition: {x: 1, y: -8}
+    heading: 0
+  labels:
+  - text: "\u53D7\u4ED8\u30FB\u4E8B\u52D9\u6240"
+    position: {x: -8.5, y: 12}
+  - text: "\u904B\u884C\u7BA1\u7406\u5BA4"
+    position: {x: 0, y: 12}
+  - text: "\u793E\u54E1\u4F11\u61A9\u5BA4"
+    position: {x: 8.2, y: 12}
+  - text: "\u51FA\u5165\u53E3\u30FB\u5ECA\u4E0B"
+    position: {x: 0, y: 3.8}
+  - text: "\u99D0\u8ECA\u5834 01 / 02 / 03"
+    position: {x: -5, y: -2.8}
+  - text: "\u5C0F\u3055\u306A\u6574\u5099\u5834"
+    position: {x: 13, y: -0.4}
+  - text: "\u5C06\u6765\u306E\u62E1\u5F35\u30A8\u30EA\u30A2"
+    position: {x: 21, y: 2}
+  - text: "\u5916\u306E\u9053\u8DEF\u3078"
+    position: {x: 6, y: -15.1}
+  - text: "\u7D66\u6CB9\u8A2D\u5099"
+    position: {x: 11, y: -13.4}

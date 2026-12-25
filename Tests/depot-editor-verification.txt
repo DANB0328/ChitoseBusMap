@@ -1,0 +1,302 @@
+PASS 300 assertions (includes one missing-script check per object)
+Depot scene is saved
+Scene references and Japanese font
+No missing script: Generated Depot
+No missing script: Pastel landscape
+No missing script: Yard
+No missing script: Soft outline
+No missing script: Expansion parcel
+No missing script: Soft outline
+No missing script: External road
+No missing script: Road centre dash
+No missing script: Road centre dash
+No missing script: Road centre dash
+No missing script: Road centre dash
+No missing script: Road centre dash
+No missing script: Road centre dash
+No missing script: Road centre dash
+No missing script: Road centre dash
+No missing script: Road centre dash
+No missing script: Road centre dash
+No missing script: Road centre dash
+No missing script: Road centre dash
+No missing script: Road centre dash
+No missing script: Entrance driveway
+No missing script: Building
+No missing script: Building foundation
+No missing script: Soft outline
+No missing script: Reception floor
+No missing script: Dispatch floor
+No missing script: Lounge floor
+No missing script: Hall floor
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Floor seam
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Window frame
+No missing script: Soft outline
+No missing script: Window glass
+No missing script: Window frame
+No missing script: Soft outline
+No missing script: Window glass
+No missing script: Window frame
+No missing script: Soft outline
+No missing script: Window glass
+No missing script: dispatch-pc-desk
+No missing script: Desk top
+No missing script: Soft outline
+No missing script: Monitor bezel
+No missing script: Soft outline
+No missing script: Mint display
+No missing script: Screen route
+No missing script: Keyboard
+No missing script: Notebook
+No missing script: Mug
+No missing script: Soft outline
+No missing script: reception-desk
+No missing script: Desk top
+No missing script: Soft outline
+No missing script: Monitor bezel
+No missing script: Soft outline
+No missing script: Mint display
+No missing script: Screen route
+No missing script: Keyboard
+No missing script: Notebook
+No missing script: Mug
+No missing script: Soft outline
+No missing script: lounge-sofa
+No missing script: Sofa
+No missing script: Soft outline
+No missing script: Back
+No missing script: Cushion
+No missing script: Cushion
+No missing script: Cushion
+No missing script: office-plant
+No missing script: Pot
+No missing script: Soft outline
+No missing script: Leaf 1
+No missing script: Leaf 2
+No missing script: Leaf 3
+No missing script: lounge-plant
+No missing script: Pot
+No missing script: Soft outline
+No missing script: Leaf 1
+No missing script: Leaf 2
+No missing script: Leaf 3
+No missing script: Reception seats
+No missing script: Soft outline
+No missing script: Lounge table
+No missing script: Soft outline
+No missing script: Tea tray
+No missing script: Fridge
+No missing script: Soft outline
+No missing script: Handle
+No missing script: Dispatch board
+No missing script: Soft outline
+No missing script: Memo
+No missing script: Memo
+No missing script: Memo
+No missing script: Dispatch PC use point
+No missing script: Automatic entrance door
+No missing script: Left door
+No missing script: Soft outline
+No missing script: Right door
+No missing script: Soft outline
+No missing script: Welcome mat
+No missing script: parking-01
+No missing script: Parking line L
+No missing script: Parking line R
+No missing script: Parking stop
+No missing script: Bus 1
+No missing script: Bus body
+No missing script: Soft outline
+No missing script: Wheel
+No missing script: Wheel
+No missing script: Wing mirror
+No missing script: Soft outline
+No missing script: Side windows
+No missing script: Wheel
+No missing script: Wheel
+No missing script: Wing mirror
+No missing script: Soft outline
+No missing script: Side windows
+No missing script: Front windshield
+No missing script: Windshield shine
+No missing script: Rear glass
+No missing script: Roof
+No missing script: Roof vent
+No missing script: Headlight left
+No missing script: Headlight right
+No missing script: Company stripe
+No missing script: parking-02
+No missing script: Parking line L
+No missing script: Parking line R
+No missing script: Parking stop
+No missing script: Bus 2
+No missing script: Bus body
+No missing script: Soft outline
+No missing script: Wheel
+No missing script: Wheel
+No missing script: Wing mirror
+No missing script: Soft outline
+No missing script: Side windows
+No missing script: Wheel
+No missing script: Wheel
+No missing script: Wing mirror
+No missing script: Soft outline
+No missing script: Side windows
+No missing script: Front windshield
+No missing script: Windshield shine
+No missing script: Rear glass
+No missing script: Roof
+No missing script: Roof vent
+No missing script: Headlight left
+No missing script: Headlight right
+No missing script: Company stripe
+No missing script: parking-03
+No missing script: Parking line L
+No missing script: Parking line R
+No missing script: Parking stop
+No missing script: Small workshop
+No missing script: Workshop floor
+No missing script: Soft outline
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Workshop bench
+No missing script: Soft outline
+No missing script: Tool box
+No missing script: Soft outline
+No missing script: Tool box
+No missing script: Soft outline
+No missing script: Tool box
+No missing script: Soft outline
+No missing script: Spare tyre
+No missing script: Soft outline
+No missing script: Tyre centre
+No missing script: Spare tyre
+No missing script: Soft outline
+No missing script: Tyre centre
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: Wall
+No missing script: Soft outline
+No missing script: Wall highlight
+No missing script: World lower boundary
+No missing script: World side boundary
+No missing script: World side boundary
+No missing script: Locked expansion parcel
+No missing script: Yard shrub
+No missing script: Yard shrub
+No missing script: Yard shrub
+No missing script: Yard shrub
+No missing script: Yard shrub
+No missing script: Yard shrub
+No missing script: Depot Player
+No missing script: Shadow
+No missing script: Left boot
+No missing script: Soft outline
+No missing script: Right boot
+No missing script: Soft outline
+No missing script: Uniform
+No missing script: Soft outline
+No missing script: Arm left
+No missing script: Soft outline
+No missing script: Arm right
+No missing script: Soft outline
+No missing script: Scarf
+No missing script: Name badge
+No missing script: Face
+No missing script: Soft outline
+No missing script: Hair
+No missing script: Cap
+No missing script: Soft outline
+No missing script: Cap brim
+No missing script: Eye
+No missing script: Eye
+No missing script: Smile
+No missing script: Depot Camera
+No missing script: Hand Authored Depot
+Three parking slots
+Two initial buses with unique identities
+Separate locked expansion parcel
+Reused 2D motor and collider configuration
+Reused follow camera and serialized target
+Wall, furniture and vehicle colliders
+Both scenes registered without deleting city
+Shared company depot and bus ownership
+Bus parking assignments refer to actual slots
+Chronological driving ledger
+Overlapping work rejected
+Driving, break and rest recorded independently
+No unlimited driving when work-rule evaluator is absent
+Unity 6000.3.28f1

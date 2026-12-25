@@ -1,0 +1,902 @@
+[
+  {
+    "name": "追分",
+    "lon": 141.8105568,
+    "lat": 42.8737656,
+    "osm_id": "node/264424413",
+    "tags": {
+      "name": "追分",
+      "name:en": "Oiwake",
+      "name:ja": "追分",
+      "name:ja-Hira": "おいわけ",
+      "name:ja-Latn": "Oiwake",
+      "name:ko": "오이와케",
+      "public_transport": "station",
+      "railway": "station",
+      "source": "KSJ2",
+      "wikidata": "Q7081573",
+      "wikipedia": "ja:追分駅 (北海道)"
+    }
+  },
+  {
+    "name": "早来",
+    "lon": 141.8141626,
+    "lat": 42.7654072,
+    "osm_id": "node/264424559",
+    "tags": {
+      "KSJ2:LIN": "室蘭線",
+      "KSJ2:STN": "早来",
+      "name": "早来",
+      "name:en": "Hayakita",
+      "name:ja": "早来",
+      "name:ja-Hira": "はやきた",
+      "name:ja_rm": "Hayakita",
+      "name:ko": "하야키타",
+      "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+      "note:ja": "国土数値情報（鉄道データ）平成19年 国土交通省",
+      "public_transport": "station",
+      "railway": "station",
+      "source": "KSJ2",
+      "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+      "wikidata": "Q5685978",
+      "wikipedia": "ja:早来駅"
+    }
+  },
+  {
+    "name": "安平",
+    "lon": 141.8252445,
+    "lat": 42.8144816,
+    "osm_id": "node/264426752",
+    "tags": {
+      "KSJ2:LIN": "室蘭線",
+      "KSJ2:STN": "安平",
+      "name": "安平",
+      "name:en": "Abira",
+      "name:ja": "安平",
+      "name:ja-Hira": "あびら",
+      "name:ja_rm": "Abira",
+      "name:ko": "아비라",
+      "network": "室蘭本線室蘭本線",
+      "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+      "note:ja": "国土数値情報（鉄道データ）平成19年 国土交通省",
+      "operator": "北海道旅客鉄道",
+      "public_transport": "station",
+      "railway": "station",
+      "source": "KSJ2",
+      "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+      "start_date": "1902-10-11",
+      "wikidata": "Q4667910",
+      "wikipedia": "ja:安平駅"
+    }
+  },
+  {
+    "name": "キウスPA",
+    "lon": 141.7325187,
+    "lat": 42.8772122,
+    "osm_id": "node/2943518953",
+    "tags": {
+      "highway": "motorway_junction",
+      "name": "キウスPA",
+      "name:en": "Kiusu PA",
+      "name:ja": "キウスPA",
+      "name:ja-Hira": "きうすぱーきんぐえりあ",
+      "name:ja_rm": "Kiusu PA",
+      "source:name": "wikipedia",
+      "wikipedia": "ja:キウスパーキングエリア"
+    }
+  },
+  {
+    "name": "キウスPA",
+    "lon": 141.7290698,
+    "lat": 42.877917,
+    "osm_id": "node/2943518967",
+    "tags": {
+      "highway": "motorway_junction",
+      "name": "キウスPA",
+      "name:en": "Kiusu PA",
+      "name:ja": "キウスPA",
+      "name:ja-Hira": "きうすぱーきんぐえりあ",
+      "name:ja_rm": "Kiusu PA",
+      "source:name": "wikipedia",
+      "wikipedia": "ja:キウスパーキングエリア"
+    }
+  },
+  {
+    "name": "南千歳",
+    "lon": 141.6749514,
+    "lat": 42.8085307,
+    "osm_id": "node/7109472826",
+    "tags": {
+      "KSJ2:LIN": "千歳線;石勝線",
+      "KSJ2:STN": "南千歳",
+      "name": "南千歳",
+      "name:de": "Chitose Süd",
+      "name:en": "Minami-Chitose",
+      "name:ja": "南千歳",
+      "name:ko": "미나미치토세",
+      "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+      "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+      "operator": "北海道旅客鉄道",
+      "operator:en": "Hokkaido Railway Company",
+      "public_transport": "station",
+      "railway": "station",
+      "source": "KSJ2",
+      "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+      "wikidata": "Q3601198",
+      "wikipedia": "ja:南千歳駅"
+    }
+  },
+  {
+    "name": "長都",
+    "lon": 141.6227162,
+    "lat": 42.8523649,
+    "osm_id": "node/7662417736",
+    "tags": {
+      "KSJ2:LIN": "千歳線",
+      "KSJ2:STN": "長都",
+      "name": "長都",
+      "name:en": "Osatsu",
+      "name:ja": "長都",
+      "name:ko": "오사쓰",
+      "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+      "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+      "public_transport": "station",
+      "railway": "station",
+      "source": "KSJ2",
+      "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+      "wikidata": "Q3601213",
+      "wikipedia": "ja:長都駅"
+    }
+  },
+  {
+    "name": "新千歳空港",
+    "lon": 141.6808693,
+    "lat": 42.7878079,
+    "osm_id": "node/8084423482",
+    "tags": {
+      "KSJ2:LIN": "千歳線",
+      "KSJ2:STN": "新千歳空港",
+      "addr:city": "千歳市",
+      "addr:province": "北海道",
+      "addr:quarter": "美々",
+      "name": "新千歳空港",
+      "name:en": "New Chitose Airport",
+      "name:ja": "新千歳空港",
+      "name:ja-Hira": "しんちとせくうこう",
+      "name:ko": "신치토세공항",
+      "name:zh": "新千岁机场 / 新千歲機場",
+      "name:zh-Hans": "新千岁机场",
+      "name:zh-Hant": "新千歲機場",
+      "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+      "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+      "public_transport": "station",
+      "railway": "station",
+      "ref": "AP15",
+      "source": "KSJ2",
+      "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+      "start_date": "1992-07-01",
+      "wheelchair": "yes",
+      "wikidata": "Q872759",
+      "wikipedia": "ja:新千歳空港駅"
+    }
+  },
+  {
+    "name": "千歳",
+    "lon": 141.6518556,
+    "lat": 42.8282573,
+    "osm_id": "node/8084742769",
+    "tags": {
+      "KSJ2:LIN": "千歳線",
+      "KSJ2:STN": "千歳",
+      "name": "千歳",
+      "name:de": "Chitose",
+      "name:en": "Chitose",
+      "name:ja": "千歳",
+      "name:ja-Hira": "ちとせ",
+      "name:ko": "지토세",
+      "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+      "note:ja": "国土数値情報（鉄道データ）平成19年 国土交通省",
+      "public_transport": "station",
+      "railway": "station",
+      "source": "KSJ2",
+      "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+      "wikidata": "Q5102290",
+      "wikipedia": "ja:千歳駅 (北海道)"
+    }
+  },
+  {
+    "name": "史跡 キウス周堤墓群",
+    "lon": 141.6576451,
+    "lat": 42.8818095,
+    "osm_id": "node/10611534091",
+    "tags": {
+      "information": "guidepost",
+      "name": "史跡 キウス周堤墓群",
+      "tourism": "information"
+    }
+  },
+  {
+    "name": "新千歳空港線",
+    "lon": 141.68084955864512,
+    "lat": 42.76254617235391,
+    "osm_id": "way/39015917",
+    "tags": {
+      "highway": "primary",
+      "lanes": "1",
+      "name": "新千歳空港線",
+      "name:en": "New Chitose Airport Line",
+      "name:ja": "新千歳空港線",
+      "oneway": "yes",
+      "ref": "130",
+      "surface": "asphalt"
+    }
+  },
+  {
+    "name": "新千歳空港線",
+    "lon": 141.680749895093,
+    "lat": 42.76253635286175,
+    "osm_id": "way/39015918",
+    "tags": {
+      "highway": "primary",
+      "lanes": "1",
+      "name": "新千歳空港線",
+      "name:en": "New Chitose Airport Line",
+      "name:ja": "新千歳空港線",
+      "oneway": "yes",
+      "ref": "130",
+      "surface": "asphalt"
+    }
+  },
+  {
+    "name": "新千歳空港線",
+    "lon": 141.6979650998794,
+    "lat": 42.74526155671738,
+    "osm_id": "way/39015924",
+    "tags": {
+      "highway": "primary",
+      "lanes": "2",
+      "name": "新千歳空港線",
+      "name:en": "New Chitose Airport Line",
+      "name:ja": "新千歳空港線",
+      "ref": "130",
+      "surface": "asphalt"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.64064697567235,
+    "lat": 42.77588969987521,
+    "osm_id": "way/43994772",
+    "tags": {
+      "highway": "secondary",
+      "name": "泉沢新千歳空港線",
+      "ref": "1091"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.60825185057664,
+    "lat": 42.77433952964196,
+    "osm_id": "way/43994774",
+    "tags": {
+      "highway": "secondary",
+      "name": "泉沢新千歳空港線",
+      "oneway": "yes",
+      "ref": "1091"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.63958350653158,
+    "lat": 42.77553491387354,
+    "osm_id": "way/43994777",
+    "tags": {
+      "highway": "secondary_link",
+      "name": "泉沢新千歳空港線",
+      "oneway": "yes",
+      "ref": "1091"
+    }
+  },
+  {
+    "name": "新千歳空港",
+    "lon": 141.68295976251358,
+    "lat": 42.786787000000004,
+    "osm_id": "way/57007929",
+    "tags": {
+      "KSJ2:AAC": "01224",
+      "KSJ2:AAC_label": "北海道千歳市",
+      "KSJ2:AD2": "1",
+      "KSJ2:AD2_label": "国土交通大臣",
+      "KSJ2:ARP": "42.7752777778 141.6925000000",
+      "KSJ2:ATB": "42.7880833300 141.6813056000",
+      "KSJ2:CLT": "24 00",
+      "KSJ2:COA": "空港整備法に基づく第二種空港",
+      "KSJ2:CompositeCurve": "cv12Airport",
+      "KSJ2:DSA": "特定飛行場以外",
+      "KSJ2:INP": "1",
+      "KSJ2:INP_label": "国土交通大臣",
+      "KSJ2:IUC": "供用中",
+      "KSJ2:NA3": "新千歳空港",
+      "KSJ2:OPT": "00 00",
+      "KSJ2:REF": "1",
+      "KSJ2:REF_label": "ジェット定期便が就航している場合",
+      "KSJ2:airport_id": "cf02_13",
+      "KSJ2:runways": "3000 60,3000 60",
+      "aeroway": "aerodrome",
+      "alt_name": "Shin-Chitose Airport",
+      "barrier": "fence",
+      "iata": "CTS",
+      "icao": "RJCC",
+      "name": "新千歳空港",
+      "name:cs": "Letiště Šin-Čitose",
+      "name:en": "New Chitose Airport",
+      "name:it": "Aeroporto di Shin-Chitose",
+      "name:ja": "新千歳空港",
+      "name:ja_rm": "Shin-Chitose Kūkō",
+      "name:ko": "신치토세공항",
+      "name:ru": "Аэропорт Новый Читос",
+      "note": "National-Land Numerical Information (Airport) 2007, MLIT Japan",
+      "note:ja": "国土数値情報（空港データ）平成19年　国土交通省",
+      "source": "KSJ2",
+      "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-C28-v1_1.html",
+      "wikidata": "Q908296"
+    }
+  },
+  {
+    "name": "キウス川",
+    "lon": 141.730226111724,
+    "lat": 42.879395406128616,
+    "osm_id": "way/132996019",
+    "tags": {
+      "KSJ2:ODC": "管内図（縮尺＜＝50000）",
+      "name": "キウス川",
+      "name:en": "Kiusu River",
+      "note": "National-Land Numerical Information (River) 2009, MLIT Japan",
+      "note:ja": "国土数値情報(河川データ)平成21年度 国土交通省",
+      "source": "KSJ2",
+      "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-W05.html",
+      "waterway": "stream"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.62860695,
+    "lat": 42.775664199999994,
+    "osm_id": "way/150522305",
+    "tags": {
+      "bridge": "yes",
+      "highway": "secondary",
+      "layer": "1",
+      "name": "泉沢新千歳空港線",
+      "oneway": "yes",
+      "ref": "1091",
+      "source": "YahooJapan/ALPSMAP"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.62864635,
+    "lat": 42.7755851,
+    "osm_id": "way/150522306",
+    "tags": {
+      "bridge": "yes",
+      "highway": "secondary",
+      "layer": "1",
+      "name": "泉沢新千歳空港線",
+      "oneway": "yes",
+      "ref": "1091",
+      "source": "YahooJapan/ALPSMAP"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.60825313519985,
+    "lat": 42.77424004287254,
+    "osm_id": "way/150534674",
+    "tags": {
+      "highway": "secondary",
+      "name": "泉沢新千歳空港線",
+      "oneway": "yes",
+      "ref": "1091"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.63827955,
+    "lat": 42.77563465,
+    "osm_id": "way/233463911",
+    "tags": {
+      "highway": "secondary",
+      "name": "泉沢新千歳空港線",
+      "oneway": "yes",
+      "ref": "1091"
+    }
+  },
+  {
+    "name": "新千歳空港インター線",
+    "lon": 141.6348184,
+    "lat": 42.77622155,
+    "osm_id": "way/233463914",
+    "tags": {
+      "bicycle": "no",
+      "foot": "no",
+      "highway": "motorway_link",
+      "lanes": "2",
+      "motorcar": "designated",
+      "motorcycle": "designated",
+      "name": "新千歳空港インター線",
+      "oneway": "no",
+      "ref": "1175",
+      "smoothness": "excellent",
+      "source": "Bing 2013",
+      "surface": "paved",
+      "toll": "yes"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.67143114285955,
+    "lat": 42.763185268265026,
+    "osm_id": "way/291541483",
+    "tags": {
+      "highway": "secondary",
+      "lanes": "2",
+      "name": "泉沢新千歳空港線",
+      "ref": "1091"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.6331623511309,
+    "lat": 42.775418094169744,
+    "osm_id": "way/293198631",
+    "tags": {
+      "highway": "secondary",
+      "name": "泉沢新千歳空港線",
+      "oneway": "yes",
+      "ref": "1091"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.65576256673367,
+    "lat": 42.77239670470998,
+    "osm_id": "way/293198632",
+    "tags": {
+      "highway": "secondary",
+      "lanes": "2",
+      "name": "泉沢新千歳空港線",
+      "ref": "1091"
+    }
+  },
+  {
+    "name": "キウスPA (上り)",
+    "lon": 141.72835429011414,
+    "lat": 42.87765135,
+    "osm_id": "way/445005567",
+    "tags": {
+      "highway": "services",
+      "name": "キウスPA (上り)",
+      "name:en": "Kiusu Parking Area",
+      "parking:capacity:long": "7",
+      "parking:capacity:standard": "10"
+    }
+  },
+  {
+    "name": "キウスPA (下り)",
+    "lon": 141.73379771181223,
+    "lat": 42.87763955,
+    "osm_id": "way/445005816",
+    "tags": {
+      "highway": "services",
+      "name": "キウスPA (下り)",
+      "parking:capacity:long": "7",
+      "parking:capacity:standard": "10"
+    }
+  },
+  {
+    "name": "キウス川",
+    "lon": 141.72047484273264,
+    "lat": 42.87914608133311,
+    "osm_id": "way/754886679",
+    "tags": {
+      "KSJ2:ODC": "管内図（縮尺＜＝50000）",
+      "name": "キウス川",
+      "name:en": "Kiusu River",
+      "note": "National-Land Numerical Information (River) 2009, MLIT Japan",
+      "note:ja": "国土数値情報(河川データ)平成21年度 国土交通省",
+      "source": "KSJ2",
+      "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-W05.html",
+      "waterway": "stream"
+    }
+  },
+  {
+    "name": "キウス川",
+    "lon": 141.72284894999999,
+    "lat": 42.87931715,
+    "osm_id": "way/754886680",
+    "tags": {
+      "KSJ2:ODC": "管内図（縮尺＜＝50000）",
+      "layer": "-1",
+      "name": "キウス川",
+      "name:en": "Kiusu River",
+      "note": "National-Land Numerical Information (River) 2009, MLIT Japan",
+      "note:ja": "国土数値情報(河川データ)平成21年度 国土交通省",
+      "source": "KSJ2",
+      "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-W05.html",
+      "tunnel": "culvert",
+      "waterway": "stream"
+    }
+  },
+  {
+    "name": "キウス川",
+    "lon": 141.71611139833342,
+    "lat": 42.87906061151883,
+    "osm_id": "way/785461611",
+    "tags": {
+      "KSJ2:ODC": "管内図（縮尺＜＝50000）",
+      "name": "キウス川",
+      "name:en": "Kiusu River",
+      "note": "National-Land Numerical Information (River) 2009, MLIT Japan",
+      "note:ja": "国土数値情報(河川データ)平成21年度 国土交通省",
+      "source": "KSJ2",
+      "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-W05.html",
+      "waterway": "stream"
+    }
+  },
+  {
+    "name": "キウス川",
+    "lon": 141.71787609999998,
+    "lat": 42.8790256,
+    "osm_id": "way/785461612",
+    "tags": {
+      "KSJ2:ODC": "管内図（縮尺＜＝50000）",
+      "layer": "-1",
+      "name": "キウス川",
+      "name:en": "Kiusu River",
+      "note": "National-Land Numerical Information (River) 2009, MLIT Japan",
+      "note:ja": "国土数値情報(河川データ)平成21年度 国土交通省",
+      "source": "KSJ2",
+      "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-W05.html",
+      "tunnel": "culvert",
+      "waterway": "stream"
+    }
+  },
+  {
+    "name": "キウス川",
+    "lon": 141.718216,
+    "lat": 42.87897475,
+    "osm_id": "way/785461613",
+    "tags": {
+      "KSJ2:ODC": "管内図（縮尺＜＝50000）",
+      "name": "キウス川",
+      "name:en": "Kiusu River",
+      "note": "National-Land Numerical Information (River) 2009, MLIT Japan",
+      "note:ja": "国土数値情報(河川データ)平成21年度 国土交通省",
+      "source": "KSJ2",
+      "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-W05.html",
+      "waterway": "stream"
+    }
+  },
+  {
+    "name": "キウス川",
+    "lon": 141.71847929999998,
+    "lat": 42.87893525,
+    "osm_id": "way/785461614",
+    "tags": {
+      "KSJ2:ODC": "管内図（縮尺＜＝50000）",
+      "name": "キウス川",
+      "name:en": "Kiusu River",
+      "note": "National-Land Numerical Information (River) 2009, MLIT Japan",
+      "note:ja": "国土数値情報(河川データ)平成21年度 国土交通省",
+      "source": "KSJ2",
+      "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-W05.html",
+      "waterway": "stream"
+    }
+  },
+  {
+    "name": "新千歳空港線",
+    "lon": 141.6797171299412,
+    "lat": 42.768133930977456,
+    "osm_id": "way/836268776",
+    "tags": {
+      "highway": "primary",
+      "lanes": "2",
+      "name": "新千歳空港線",
+      "name:en": "New Chitose Airport Line",
+      "name:ja": "新千歳空港線",
+      "oneway": "yes",
+      "ref": "130",
+      "surface": "asphalt"
+    }
+  },
+  {
+    "name": "新千歳空港線",
+    "lon": 141.6798451205833,
+    "lat": 42.76814874714332,
+    "osm_id": "way/837720973",
+    "tags": {
+      "highway": "primary",
+      "lanes": "2",
+      "name": "新千歳空港線",
+      "name:en": "New Chitose Airport Line",
+      "name:ja": "新千歳空港線",
+      "oneway": "yes",
+      "ref": "130",
+      "surface": "asphalt"
+    }
+  },
+  {
+    "name": "新千歳空港インター線",
+    "lon": 141.63723292906135,
+    "lat": 42.77584571397637,
+    "osm_id": "way/869979170",
+    "tags": {
+      "bicycle": "no",
+      "foot": "no",
+      "highway": "motorway_link",
+      "lanes": "1",
+      "motorcar": "designated",
+      "motorcycle": "designated",
+      "name": "新千歳空港インター線",
+      "oneway": "yes",
+      "ref": "1175",
+      "smoothness": "excellent",
+      "source": "Bing 2013",
+      "surface": "paved",
+      "toll": "yes"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.63892784711723,
+    "lat": 42.77565819661111,
+    "osm_id": "way/869979171",
+    "tags": {
+      "highway": "secondary",
+      "lanes": "1",
+      "name": "泉沢新千歳空港線",
+      "oneway": "yes",
+      "ref": "1091"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.6379132903399,
+    "lat": 42.77527595698892,
+    "osm_id": "way/869979172",
+    "tags": {
+      "highway": "secondary",
+      "name": "泉沢新千歳空港線",
+      "oneway": "yes",
+      "ref": "1091"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.63822704999998,
+    "lat": 42.77559215,
+    "osm_id": "way/869979173",
+    "tags": {
+      "highway": "secondary",
+      "lanes": "1",
+      "name": "泉沢新千歳空港線",
+      "oneway": "yes",
+      "ref": "1091"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.63368533717164,
+    "lat": 42.775497144894146,
+    "osm_id": "way/869979174",
+    "tags": {
+      "highway": "secondary",
+      "name": "泉沢新千歳空港線",
+      "oneway": "yes",
+      "ref": "1091"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.6389499440508,
+    "lat": 42.775595090469366,
+    "osm_id": "way/869979175",
+    "tags": {
+      "highway": "secondary",
+      "lanes": "1",
+      "name": "泉沢新千歳空港線",
+      "oneway": "yes",
+      "ref": "1091"
+    }
+  },
+  {
+    "name": "新千歳空港インター線",
+    "lon": 141.63717678251183,
+    "lat": 42.77579141661027,
+    "osm_id": "way/869979176",
+    "tags": {
+      "bicycle": "no",
+      "foot": "no",
+      "highway": "motorway_link",
+      "lanes": "1",
+      "motorcar": "designated",
+      "motorcycle": "designated",
+      "name": "新千歳空港インター線",
+      "oneway": "yes",
+      "ref": "1175",
+      "smoothness": "excellent",
+      "source": "Bing 2013",
+      "surface": "paved",
+      "toll": "yes"
+    }
+  },
+  {
+    "name": "新千歳空港線",
+    "lon": 141.68111025,
+    "lat": 42.76100755,
+    "osm_id": "way/941775976",
+    "tags": {
+      "highway": "primary",
+      "lanes": "2",
+      "name": "新千歳空港線",
+      "name:en": "New Chitose Airport Line",
+      "name:ja": "新千歳空港線",
+      "ref": "130",
+      "surface": "asphalt"
+    }
+  },
+  {
+    "name": "新千歳空港線",
+    "lon": 141.68116494999998,
+    "lat": 42.76071935,
+    "osm_id": "way/941775977",
+    "tags": {
+      "bridge": "yes",
+      "highway": "primary",
+      "lanes": "2",
+      "layer": "1",
+      "name": "新千歳空港線",
+      "name:en": "New Chitose Airport Line",
+      "name:ja": "新千歳空港線",
+      "ref": "130",
+      "surface": "asphalt"
+    }
+  },
+  {
+    "name": "新千歳空港インター線",
+    "lon": 141.63301275,
+    "lat": 42.776503149999996,
+    "osm_id": "way/1116714702",
+    "tags": {
+      "bicycle": "no",
+      "foot": "no",
+      "highway": "motorway_link",
+      "lanes": "1",
+      "motorcar": "designated",
+      "motorcycle": "designated",
+      "name": "新千歳空港インター線",
+      "oneway": "yes",
+      "smoothness": "excellent",
+      "source": "Bing 2013",
+      "surface": "paved",
+      "toll": "yes"
+    }
+  },
+  {
+    "name": "新千歳空港インター線",
+    "lon": 141.633023,
+    "lat": 42.7765558,
+    "osm_id": "way/1116714703",
+    "tags": {
+      "bicycle": "no",
+      "foot": "no",
+      "highway": "motorway_link",
+      "lanes": "1",
+      "motorcar": "designated",
+      "motorcycle": "designated",
+      "name": "新千歳空港インター線",
+      "oneway": "yes",
+      "smoothness": "excellent",
+      "source": "Bing 2013",
+      "surface": "paved",
+      "toll": "yes"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.67925506305855,
+    "lat": 42.763822259610876,
+    "osm_id": "way/1239027584",
+    "tags": {
+      "highway": "secondary",
+      "lanes": "2",
+      "name": "泉沢新千歳空港線",
+      "oneway": "yes",
+      "ref": "1091"
+    }
+  },
+  {
+    "name": "泉沢新千歳空港線",
+    "lon": 141.67923261318512,
+    "lat": 42.763914670595085,
+    "osm_id": "way/1239027585",
+    "tags": {
+      "highway": "secondary",
+      "lanes": "2",
+      "name": "泉沢新千歳空港線",
+      "oneway": "yes",
+      "ref": "1091"
+    }
+  },
+  {
+    "name": "Rapidus株式会社 IIM",
+    "lon": 141.706972739947,
+    "lat": 42.786644900000006,
+    "osm_id": "way/1314075425",
+    "tags": {
+      "construction": "industrial",
+      "landuse": "construction",
+      "name": "Rapidus株式会社 IIM",
+      "name:en": "Rapidus IIM (Innovative Integration for Manufacturing)",
+      "name:ja": "Rapidus株式会社 IIM",
+      "opening_date": "2025",
+      "website": "https://www.rapidus.inc/",
+      "wikidata": "Q115165470",
+      "wikipedia": "ja:Rapidus"
+    }
+  },
+  {
+    "name": "新千歳空港線",
+    "lon": 141.68753529999998,
+    "lat": 42.75157315,
+    "osm_id": "way/1458389796",
+    "tags": {
+      "bridge": "yes",
+      "highway": "primary",
+      "lanes": "2",
+      "layer": "1",
+      "name": "新千歳空港線",
+      "name:en": "New Chitose Airport Line",
+      "name:ja": "新千歳空港線",
+      "ref": "130",
+      "surface": "asphalt"
+    }
+  },
+  {
+    "name": "新千歳空港線",
+    "lon": 141.68456626647702,
+    "lat": 42.75619463726587,
+    "osm_id": "way/1458389797",
+    "tags": {
+      "highway": "primary",
+      "lanes": "2",
+      "name": "新千歳空港線",
+      "name:en": "New Chitose Airport Line",
+      "name:ja": "新千歳空港線",
+      "ref": "130",
+      "surface": "asphalt"
+    }
+  },
+  {
+    "name": "キウス周堤墓群",
+    "lon": 141.71604629312355,
+    "lat": 42.88498835,
+    "osm_id": "way/1566511811",
+    "tags": {
+      "archaeological_site": "tomb",
+      "heritage:operator": "whc",
+      "heritage:website": "https://whc.unesco.org/en/list/1632",
+      "historic": "archaeological_site",
+      "name": "キウス周堤墓群",
+      "name:en": "Kiusu Earthwork Burial Circles",
+      "name:ja-Hira": "きうす しゅうていぼぐん",
+      "ref:whc": "1632-015",
+      "tourism": "attraction",
+      "whc:criteria": "(iii)(v)",
+      "whc:inscription_date": "2021",
+      "wikidata": "Q11296586",
+      "wikipedia": "en:Kiusu Earthwork Burial Circles"
+    }
+  }
+]

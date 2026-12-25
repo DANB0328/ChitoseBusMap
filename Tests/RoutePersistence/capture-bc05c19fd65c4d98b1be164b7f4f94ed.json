@@ -1,0 +1,67 @@
+{
+    "version": 1,
+    "graphFingerprint": "7c3ed05f6128dfba9cf43bcdfe56054371ecf048ea97a14dd8ac5e02f486a4d2",
+    "stops": [
+        {
+            "id": "cf961f361dc241c0af4b4ec7b2542da4",
+            "name": "千歳駅付近（例）",
+            "anchor": {
+                "edgeId": "160543483:1",
+                "t": 0.5898618102073669
+            }
+        },
+        {
+            "id": "accc938ac8fb4b21ab8c916d1e02686e",
+            "name": "南千歳駅付近（例）",
+            "anchor": {
+                "edgeId": "150527318:3",
+                "t": 0.3519192934036255
+            }
+        },
+        {
+            "id": "1779af0ce7dc439c872d055b33a62fe6",
+            "name": "空港ターミナル付近（例）",
+            "anchor": {
+                "edgeId": "22650475:19",
+                "t": 0.881270706653595
+            }
+        }
+    ],
+    "routes": [
+        {
+            "id": "55c3b7246298431cb03ed059d64effed",
+            "name": "千歳・空港 おためし線",
+            "color": "#D77898",
+            "points": [
+                {
+                    "stopId": "cf961f361dc241c0af4b4ec7b2542da4",
+                    "waypoint": {
+                        "edgeId": "",
+                        "t": 0.0
+                    }
+                },
+                {
+                    "stopId": "",
+                    "waypoint": {
+                        "edgeId": "106864719:2",
+                        "t": 0.5
+                    }
+                },
+                {
+                    "stopId": "accc938ac8fb4b21ab8c916d1e02686e",
+                    "waypoint": {
+                        "edgeId": "",
+                        "t": 0.0
+                    }
+                },
+                {
+                    "stopId": "1779af0ce7dc439c872d055b33a62fe6",
+                    "waypoint": {
+                        "edgeId": "",
+                        "t": 0.0
+                    }
+                }
+            ]
+        }
+    ]
+}

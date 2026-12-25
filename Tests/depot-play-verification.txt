@@ -1,0 +1,29 @@
+PASS 26 checks
+PC interaction available from initial position
+PC interaction blocked by intervening collider
+Player cannot cross interior wall
+Player collides with PC desk
+PC cannot be used from another room / outside radius
+Walk from dispatch through corridor and entrance to outside without teleport
+Walk into outdoor parking area
+Follow camera tracks outdoor player
+Bus body collision blocks player
+Walk back through same exterior door
+E interaction code requests city scene
+Duplicate scene-switch request rejected
+City scene opened
+Depot movement and camera disabled in city
+Existing route editor initialized
+Shared company state survives depot -> city
+Return button action requests depot
+Returned to depot
+Original player position restored and movement unlocked
+Initially disabled scene roots stay disabled on return
+Company state retained on return
+PC usable again after returning
+Same route editor, unsaved draft and document retained
+City camera and zoom retained
+Scene switching does not duplicate maps
+Exactly one shared company session
+Unity 6000.3.28f1 / 2026-12-24T23:13:51.0571940+09:00
+Real keyboard/mouse hardware input not simulated.

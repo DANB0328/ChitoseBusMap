@@ -1,0 +1,2 @@
+PASS: Unity play mode, 4 camera presets rendered, runtime camera pan and zoom invoked. Resolution 1600x1000. Mouse hardware input not manually tested.
+6000.3.28f1

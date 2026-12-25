@@ -1,0 +1,2 @@
+PASS: scene, 19 mesh batches, 1190427 vertices, valid indices, finite/clipped coordinates, Japanese font, required landmarks, Rapidus east of airport, projection ratio, pan, min/max zoom, building LOD.
+Unity 6000.3.28f1 / 2026-12-24T22:53:02.2784868+09:00

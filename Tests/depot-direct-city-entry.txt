@@ -1,0 +1,2 @@
+PASS: launched original ChitoseMap directly; shared session bootstrapped; return action loaded new Depot; initial PC usable; PC reopened original cached city and same route editor; exactly two loaded scenes.
+Unity 6000.3.28f1

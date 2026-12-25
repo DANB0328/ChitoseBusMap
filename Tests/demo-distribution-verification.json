@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "artifacts": [
+    {
+      "file": "ChitoseBusCompanyDemo-Windows-v0.1.zip",
+      "bytes": 76295732,
+      "sha256": "66b0a2557b6c9b6c537c69874209f627c04ae65cce812e79c1ad2b27a9790fe7",
+      "entries": 149,
+      "crc": "PASS"
+    },
+    {
+      "file": "ChitoseBusCompanyDemo-Unity-v0.1.zip",
+      "bytes": 45983514,
+      "sha256": "a14b6e5bb408929b5ce27806b6d690d92df58297204c7288ed4575c427d150f3",
+      "entries": 732,
+      "crc": "PASS"
+    }
+  ],
+  "standaloneExeSha256": "fbd073ca59c4918edbc6704f5393cf59021173af11714c00db4212c50117492b"
+}

@@ -1,0 +1,12 @@
+{
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "retrieved_utc": "2026-12-24T13:03:31.088024+00:00",
+  "bbox": [
+    42.745,
+    141.605,
+    42.925,
+    141.855
+  ],
+  "osm_timestamp": "2026-12-24T13:00:06Z",
+  "elements": 53434
+}

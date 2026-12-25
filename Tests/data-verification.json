@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "features_with_verified_source_ids": 53399,
+  "mesh_layers": 19,
+  "checks": [
+    "indices",
+    "finite coordinates",
+    "clipped bounds",
+    "required landmarks",
+    "Rapidus east of airport",
+    "concave polygon and hole triangulation"
+  ],
+  "prior_project_backup_identical_files": 32
+}

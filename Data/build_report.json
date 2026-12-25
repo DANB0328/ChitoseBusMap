@@ -1,0 +1,36 @@
+{
+  "source": {
+    "endpoint": "https://overpass-api.de/api/interpreter",
+    "retrieved_utc": "2026-12-24T13:03:31.088024+00:00",
+    "bbox": [
+      42.745,
+      141.605,
+      42.925,
+      141.855
+    ],
+    "osm_timestamp": "2026-12-24T13:00:06Z",
+    "elements": 53434
+  },
+  "features": {
+    "farmland": 383,
+    "water": 426,
+    "major": 1128,
+    "runway": 226,
+    "highway": 148,
+    "rail": 194,
+    "minor": 6416,
+    "airport": 9,
+    "forest": 779,
+    "park": 542,
+    "waterline": 457,
+    "building": 42114,
+    "buildingLarge": 475,
+    "residential": 46,
+    "industrial": 56
+  },
+  "layers": 19,
+  "vertices": 1190427,
+  "triangles": 396809,
+  "warnings": [],
+  "projection": "Local equirectangular, R=6378137, latitude=42.835, longitude=141.73, 100 metres per Unity unit; X east Y north. GeoJSON is LOCAL, not WGS84."
+}

@@ -1,0 +1,32 @@
+PASS 29 checks
+One initial bus
+Walk from depot office to outdoor yard with real Rigidbody2D
+Place valid extra parking: 
+Reject overlapping parking
+Reject building area
+Reject road area
+PC opens management map
+Scene switching completed
+PC uses shared editable routes
+Save player-editable route: 
+Re-edit route name
+Assign arbitrary saved route and start bus: 
+Running route deletion protected
+Scene switching completed
+Bus departs yard while city is closed
+Bus passes depot gate and enters city road
+Bus moves on road while map is closed
+Open M-style quick map from yard
+Scene switching completed
+M map is read-only and uses same operational data
+Quick map rejects route editing operations
+Scene switching completed
+Added parking survives map switches
+Refuel during operation rejected
+End operation requests on-road return: 
+Bus returns through gate to parking
+Driving consumes fuel; parked refuel increases it
+Company, fuel and parking saved with backup
+Saved placement and bus restore data
+Unity 6000.3.28f1 / 2026-12-24T23:39:55.8752209+09:00
+Real keyboard/mouse hardware input not simulated by this probe.

@@ -1,0 +1,25 @@
+PASS 21 checks
+Existing arbitrary route service creates a valid route
+Depot portal snaps to bus-accessible OSM road
+Plan depot deadhead, user route and road return: 
+Stop distances preserve route order
+Full departure, service, terminal and return finish parked
+All six required operating states reached (including parked)
+Three stops dwell for approximately three seconds each
+Every city movement sample remains exactly on graph journey
+Driving consumes fuel and trip reserve prevents exhaustion
+Deadhead and revenue-driving durations separated from driver data
+Insufficient fuel prevents departure
+Route with a different user stop sequence saved
+Second free route (not hardcoded sample) can operate
+Stop operation from current on-road position requests valid return
+Early service termination returns to parking
+Active route cannot be deleted or overwritten
+Active route stop cannot be moved
+Parking overlap test
+Saved demo scene has depot tools and exactly one bus
+Replaceable fuel and parking prefabs
+Real driver assignment still fails closed without labor rules
+Trip states: Exiting -> Deadheading -> AtStop -> InService -> AtStop -> InService -> AtStop -> Returning -> Parked
+Simulated real demo duration: 109.1 sec
+Unity 6000.3.28f1

@@ -1,0 +1,19 @@
+{
+  "excludedWays": {
+    "access": 247,
+    "complex_turn_rule_conservative": 2,
+    "non_bus_highway": 1050,
+    "service_type": 196
+  },
+  "blockedBarrierNodes": 39,
+  "conservativeComplexRelations": [
+    3868978,
+    7378048
+  ],
+  "nodes": 31692,
+  "segments": 35319,
+  "oneWaySegments": 2985,
+  "turnRestrictions": 14,
+  "fingerprint": "7c3ed05f6128dfba9cf43bcdfe56054371ecf048ea97a14dd8ac5e02f486a4d2",
+  "coordinates": "MapView.Project; XY east/north; 100m/unit. Do not merge by distance."
+}

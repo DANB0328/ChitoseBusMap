@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "installed_utc": "2026-12-24T14:14:21.121688+00:00",
+  "backup": "C:\\Users\\UNIyu\\Documents\\ChatGPT\\ゲームプログラミング及び演習\\ChitoseBusMap-before-Depot-20261224-225959.zip",
+  "protectedFiles": 145,
+  "changedProtectedFiles": [],
+  "originalAmongUsScriptsChecked": 38,
+  "changedOriginalScripts": [],
+  "reusedMethodBodiesUnchanged": {
+    "CrewmateMotor.cs": true,
+    "CameraFollow2D.cs": true
+  },
+  "newAssetFiles": 479
+}

@@ -1,0 +1,15 @@
+Observed in the actual Windows Player, using keyboard/mouse input:
+PASS: initial depot HUD and original character/furniture render.
+PASS: E opens PC management map.
+PASS: sample helper creates a normal editable saved route.
+PASS: select route, assign bus, start operation -> Exiting.
+PASS: return button opens depot while bus continues.
+PASS: M opens read-only quick map with current moving bus and route/state/fuel.
+PASS: M closes the quick map.
+PASS: B opens building overview, saved extra parking is displayed.
+PASS: click on existing added parking is rejected as overlapping.
+PASS: normal quit and restart restores the saved extra parking.
+
+The full WASD walk to the refuelling machine with only human-style keyboard input was not completed.
+Physics walking, successful construction and refuelling are separately covered by Unity Play Mode and native Windows automated functional tests.
+Normal player saves were isolated using --demo-profile-dir for all QA runs.

@@ -1,0 +1,7 @@
+{
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:90][bbox:42.745,141.605,42.925,141.855];\n(relation[type=restriction];node[barrier];node[access];node[vehicle];node[motor_vehicle];node[bus=no];node[highway=bus_trap];);\nout body;",
+  "retrieved_utc": "2026-12-24T13:47:18.140226+00:00",
+  "osm_timestamp": "2026-12-24T13:46:05Z",
+  "elements": 81
+}

@@ -1,0 +1,29 @@
+PASS 26 checks
+Partial segment routing follows forward one-way
+Reverse one-way is rejected; no straight fallback
+Roadless placement rejected
+Snap projects exactly onto road centreline
+Invalid anchors rejected
+Geometric crossing without shared OSM node stays disconnected
+Route goes around gap/building instead of straight 5-unit shortcut
+No-turn relation blocks movement
+Waypoint/stop at junction cannot bypass turn restriction
+Only-turn permits designated outgoing way only
+Via-point is on road and is visited in order
+Route saved through shared service
+Referenced stop deletion rejected
+Stop move recalculates connected saved routes
+Re-edit replaces route without duplicates
+Atomic save retains previous-file backup
+Save/load round trip
+Corrupt load leaves in-memory document intact
+Changed graph version is rejected without overwrite
+Route deletion then stop deletion
+Disconnected stop move rolled back
+Disconnected route cannot be saved
+Actual Chitose station -> Minami-Chitose -> airport route connects
+Actual sample route calculated
+Rendered polyline retains every road segment; no simplification
+Every actual sample leg is a directed OSM segment with exact endpoints
+Actual route: 10.954 km / 187 segment steps
+Unity 6000.3.28f1 / 2026-12-24T22:53:02.1852928+09:00

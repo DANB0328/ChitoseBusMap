@@ -1,0 +1,2 @@
+PASS: saved manual sentinel survived regeneration with parent and position preserved; one Generated Map and one MapView; sentinel removed after test.
+2026-12-24T22:13:15.3929737+09:00

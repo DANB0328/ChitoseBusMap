@@ -1,0 +1,4 @@
+PASS: actual UI Awake, 3 bus stops + road waypoint, shared routing, runtime save/load in isolated test file, actual LineRenderer vertices match every graph step.
+189 rendered points / 10.954 km
+Unity 6000.3.28f1
+Real mouse input not simulated.

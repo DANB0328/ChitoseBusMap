@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "backup": "C:\\Users\\UNIyu\\Documents\\ChatGPT\\ゲームプログラミング及び演習\\ChitoseBusMap-before-Demo-20261224-232804.zip",
+  "installedUtc": "2026-12-24T23:56:36.769658+00:00",
+  "changedExistingFiles": [
+    "Assets/ChitoseDepot/Data/MainDepot.asset",
+    "Assets/ChitoseDepot/Editor/DepotBuilder.cs",
+    "Assets/ChitoseDepot/Editor/DepotTests.cs",
+    "Assets/ChitoseDepot/Scenes/Depot.unity",
+    "Assets/ChitoseDepot/Scripts/CompanyData.cs",
+    "Assets/ChitoseDepot/Scripts/CompanySession.cs",
+    "Assets/ChitoseDepot/Scripts/DepotScene.cs",
+    "Assets/ChitoseMap/Editor/RouteSetup.cs",
+    "Assets/ChitoseMap/Scripts/RouteDocument.cs",
+    "Assets/ChitoseMap/Scripts/RouteEditorUI.cs",
+    "ProjectSettings/ProjectSettings.asset"
+  ],
+  "protectedFiles": 623,
+  "changedProtected": [],
+  "originalAmongUsScripts": 38,
+  "changedOriginal": [],
+  "citySceneUnchanged": true
+}

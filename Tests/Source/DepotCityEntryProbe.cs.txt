@@ -1,0 +1,33 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using ChitoseDepot;
+using ChitoseMap;
+
+public sealed class DepotCityEntryProbe : MonoBehaviour
+{
+    public static void Run()
+    {
+        EditorSceneManager.OpenScene("Assets/ChitoseMap/Scenes/ChitoseMap.unity");new GameObject("City entry test").AddComponent<DepotCityEntryProbe>();EditorApplication.EnterPlaymode();
+    }
+    IEnumerator Start()
+    {
+        DontDestroyOnLoad(gameObject);yield return null;
+        var session=CompanySession.Instance;var route=FindFirstObjectByType<RouteEditorUI>();
+        if(!session||!route||session.InDepot||!session.ReturnToDepot()){Debug.LogError("City direct-entry setup failed");EditorApplication.Exit(1);yield break;}
+        float end=Time.realtimeSinceStartup+60;while(session.Busy&&Time.realtimeSinceStartup<end)yield return null;
+        var depot=FindFirstObjectByType<DepotScene>();
+        if(!depot||!session.InDepot||session.Busy||!depot.computer.CanUse(depot.player)){Debug.LogError("City -> newly loaded Depot failed");EditorApplication.Exit(1);yield break;}
+        if(!depot.computer.TryUse(depot.player)){Debug.LogError("Depot PC return to cached City failed");EditorApplication.Exit(1);yield break;}
+        while(session.Busy)yield return null;
+        if(FindFirstObjectByType<RouteEditorUI>()!=route||session.InDepot||SceneManager.sceneCount!=2){Debug.LogError("Direct city entry lost route editor");EditorApplication.Exit(1);yield break;}
+        File.WriteAllText("Tests/depot-direct-city-entry.txt","PASS: launched original ChitoseMap directly; shared session bootstrapped; return action loaded new Depot; initial PC usable; PC reopened original cached city and same route editor; exactly two loaded scenes.\nUnity "+Application.unityVersion);
+        Debug.Log("CHITOSE_DEPOT_DIRECT_CITY_ENTRY_OK");EditorApplication.Exit(0);
+    }
+}
+#endif
