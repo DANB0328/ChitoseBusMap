@@ -24,14 +24,13 @@ namespace ChitoseGame.UI
             map = root.Q("map");
             pins = root.Q("pins");
 
+            // 線路は RailMapOverlay が描く。駅名は、電車と結果の窓の後ろに回るようにここで描く。
+            var rail = view.GetComponent<ChitoseMap.Railway.RailMapOverlay>();
+            if (rail != null) rail.guiMarkers = false;
             foreach (var s in city.stations)
             {
                 var facility = city.facilities.Find(f => f.id == s.facilityId);
-                var pin = UiParts.Box(pins, "station");
-                // The shared rail overlay uses the source OSM station coordinates and labels.
-                // Keep this pin in the camera fit data, but avoid a second visible station label.
-                var rail = view.GetComponent<ChitoseMap.Railway.RailMapOverlay>();
-                if (rail != null && rail.Network != null) pin.style.display = DisplayStyle.None;
+                var pin = UiParts.Box(root.Q("places"), "station");
                 UiParts.Box(pin, "station__dot");
                 UiParts.Text(pin, facility.displayName, "station__name");
                 placed.Add((pin, facility.MapPosition));
@@ -41,6 +40,7 @@ namespace ChitoseGame.UI
                 var pin = UiParts.Box(pins, "pin");
                 UiParts.Text(pin, a.displayName.Split('（')[0], "pin__name");
                 UiParts.Text(pin, "", "pin__info");
+                UiParts.Box(pin, "pin__levels");
                 areaPins[a.id] = pin;
                 placed.Add((pin, MapView.Project(a.latitude, a.longitude)));
             }
@@ -94,22 +94,30 @@ namespace ChitoseGame.UI
             // 指している場所が動かないように拡大・縮小する。
             var offset = point - map.worldBound.center;
             float before = UnitsPerPixel;
-            Camera.orthographicSize = Mathf.Clamp(Camera.orthographicSize * factor, 12, 90);
+            Camera.orthographicSize = Mathf.Clamp(Camera.orthographicSize * factor, 8, 90);
             Camera.transform.position += new Vector3(offset.x, -offset.y) * (before - UnitsPerPixel);
             view.ClampCamera();
             view.ApplyLOD();
+        }
+
+        public bool Ready => ready;
+        public float ZoomSize => Camera.orthographicSize;
+        /// <summary>地図の座標を、画面の地図部分の中の位置に直す。</summary>
+        public Vector2 ToPanel(Vector2 world)
+        {
+            var d = (world - (Vector2)Camera.transform.position) / UnitsPerPixel;
+            return new Vector2(map.worldBound.width / 2 + d.x, map.worldBound.height / 2 - d.y);
         }
 
         /// <summary>毎フレーム、名札を地図の場所に合わせる。</summary>
         public void Update()
         {
             if (!ready) return;
-            Vector2 center = Camera.transform.position, half = map.worldBound.size / 2;
             foreach (var p in placed)
             {
-                var d = (p.world - center) / UnitsPerPixel;
-                p.element.style.left = half.x + d.x;
-                p.element.style.top = half.y - d.y;
+                var at = ToPanel(p.world);
+                p.element.style.left = at.x;
+                p.element.style.top = at.y;
             }
         }
 
@@ -117,6 +125,16 @@ namespace ChitoseGame.UI
         {
             areaPins[areaId].Q<Label>(className: "pin__info").text = info;
             areaPins[areaId].EnableInClassList("pin--bad", bad);
+        }
+
+        /// <summary>今の、バスの混みぐあいと、いちばん混んでいる停留所で待つ人の5段階を名札に出す。</summary>
+        public void SetLevels(string areaId, TownIcons icons, int bus, int waiting)
+        {
+            var box = areaPins[areaId].Q(className: "pin__levels");
+            box.Clear();
+            if (bus > 0) { UiParts.Text(box, "車内", "pin__caption"); TownLayer.Level(box, icons, bus); }
+            if (waiting > 0) { UiParts.Text(box, "　待つ人", "pin__caption"); TownLayer.Level(box, icons, waiting); }
+            box.Query().ForEach(e => e.pickingMode = PickingMode.Ignore);
         }
 
         public void Focus(string areaId, bool on) => areaPins[areaId].EnableInClassList("pin--focus", on);

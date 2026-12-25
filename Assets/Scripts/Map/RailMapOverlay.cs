@@ -10,6 +10,8 @@ namespace ChitoseMap.Railway
         public Color trackColor=new Color(.49f,.48f,.60f),tunnelColor=new Color(.64f,.63f,.73f),stationColor=new Color(.38f,.41f,.64f);
         public float trackWidth=.065f;
         public bool labels=true;
+        // Game画面では駅をUI Toolkitで描く。IMGUIは結果の窓より手前に出てしまうため。
+        public bool guiMarkers=true;
         public RailNetwork Network {get;private set;}
         MapView view;GameObject lines;Material material;GUIStyle style;bool oldRail,oldDash;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]static void Register(){SceneManager.sceneLoaded-=Loaded;SceneManager.sceneLoaded+=Loaded;}
@@ -50,7 +52,7 @@ namespace ChitoseMap.Railway
         }
         void OnGUI()
         {
-            if(Network==null||!view.mapCamera||!view.showRail)return;
+            if(!guiMarkers||Network==null||!view.mapCamera||!view.showRail)return;
             GUI.depth=-3;GUI.matrix=Matrix4x4.identity;
             if(style==null){style=new GUIStyle{font=Resources.Load<Font>("NotoSansCJKjp-Regular"),fontSize=13,fontStyle=FontStyle.Bold};style.normal.textColor=stationColor;}
             var camera=view.mapCamera;var rect=camera.pixelRect;var old=GUI.color;

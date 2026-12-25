@@ -1522,6 +1522,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChitoseGame.UI.GameScreen
   city: {fileID: 11400000, guid: 3888705a41b7ba448be69b86f356fa73, type: 2}
   mapView: {fileID: 470108129}
+  icons: {fileID: 11400000, guid: 5b693b8968fc11e47ae1cf7301884b53, type: 2}
   fareStep: 20
   wageStep: 50
 --- !u!114 &1637774623

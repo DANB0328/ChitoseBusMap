@@ -24,14 +24,20 @@
     <ui:VisualElement class="body">
       <ui:VisualElement class="grow">
         <ui:VisualElement name="map" class="map">
+          <ui:VisualElement name="places" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;" />
+          <ui:VisualElement name="vehicles" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;" />
           <ui:VisualElement name="pins" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;" />
-          <ui:Label text="ドラッグで移動、ホイールで拡大・縮小" picking-mode="Ignore" class="map__help" />
+          <ui:VisualElement picking-mode="Ignore" class="map__help row">
+            <ui:Label name="clock" picking-mode="Ignore" class="map__clock" />
+            <ui:Label text="ドラッグで移動、ホイールで拡大・縮小" picking-mode="Ignore" />
+          </ui:VisualElement>
+          <ui:VisualElement name="legend" picking-mode="Ignore" class="legend" />
           <ui:VisualElement class="map__zoom">
             <ui:Button name="zoom-in" text="＋" class="button" />
             <ui:Button name="zoom-out" text="－" class="button" />
             <ui:Button name="zoom-reset" text="全体" class="button" style="font-size: 15px;" />
           </ui:VisualElement>
-          <ui:Label name="credit" text="© OpenStreetMap contributors" class="credit" />
+          <ui:Label name="credit" text="© OpenStreetMap contributors ／ バス停：国土数値情報（国土交通省）を加工" class="credit" />
         </ui:VisualElement>
         <ui:VisualElement name="scores" class="scores" />
       </ui:VisualElement>

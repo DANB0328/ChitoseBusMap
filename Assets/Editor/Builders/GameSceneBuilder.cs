@@ -40,6 +40,7 @@ namespace ChitoseGame.Editor
                 var screen = Screen<GameScreen>("Game Screen", "Assets/UI/Game.uxml");
                 screen.city = City;
                 screen.mapView = view;
+                screen.icons = AssetDatabase.LoadAssetAtPath<TownIcons>("Assets/Data/TownIcons.asset");
                 EditorSceneManager.SaveScene(scene);
             }
             var first = new[] { Title, Game };

@@ -116,3 +116,34 @@ Label { margin: 0; padding: 0; }
 .howto { width: 1068px; margin: 26px 0 22px 0; padding: 14px 24px; border-radius: 12px; background-color: var(--navy-light); }
 .howto Label { color: white; font-size: 18px; margin: 3px 0; }
 .title__foot { color: #B9C5DC; font-size: 14px; margin-top: 16px; }
+
+/* 町を走る乗り物。アイコンは Assets/Data/TownIcons.asset に入れる。空の間は無地の丸で示す */
+.map__clock { font-size: 22px; -unity-font-style: bold; color: #FFD27A; margin-right: 14px; }
+.vehicle { position: absolute; left: 0; top: 0; width: 120px; margin-left: -60px; margin-top: -9px; align-items: center; }
+.vehicle__icon--plain { width: 16px; height: 16px; border-radius: 8px; border-width: 2px; border-color: white; background-color: var(--navy); }
+.vehicle--bus .vehicle__icon--plain { width: 20px; height: 20px; border-radius: 10px; background-color: #D9481C; }
+.vehicle--train .vehicle__icon--plain { width: 20px; height: 20px; border-radius: 4px; background-color: #4B3FA8; }
+.vehicle--taxi .vehicle__icon--plain { width: 12px; height: 12px; border-radius: 6px; border-color: #1B2A4A; background-color: #F2B33D; }
+.vehicle--taxi.vehicle--empty .vehicle__icon--plain { background-color: white; }
+.vehicle__name { margin-top: 1px; padding: 0 4px; border-radius: 3px; font-size: 12px; -unity-font-style: bold; background-color: #4B3FA8; color: white; }
+.arrival { position: absolute; left: 0; top: 0; width: 80px; margin-left: -40px; -unity-text-align: middle-center; font-size: 17px; -unity-font-style: bold; color: #4B3FA8; -unity-text-outline-width: 0; background-color: rgba(255,255,255,0.9); border-radius: 6px; }
+.place { position: absolute; left: 0; top: 0; padding: 1px 7px; margin-top: 6px; margin-left: 6px; border-radius: 4px; font-size: 14px; -unity-font-style: bold; background-color: white; border-width: 1px; border-color: var(--sub); color: var(--ink); }
+.place--left { margin-left: -84px; margin-top: -4px; }
+.stop { position: absolute; left: 0; top: 0; width: 180px; height: 40px; margin-left: -90px; margin-top: -36px; align-items: center; justify-content: flex-end; }
+.stop__sign { flex-direction: row; align-items: center; padding: 1px 2px; border-radius: 6px; background-color: var(--navy); }
+.stop__level { flex-direction: row; }
+.stop__caption { font-size: 12px; color: white; margin: 0 4px; }
+.stop__dot { width: 8px; height: 8px; margin-top: 1px; border-radius: 2px; border-width: 1px; border-color: white; background-color: var(--navy); }
+.level { padding: 0 6px; border-radius: 5px; font-size: 13px; -unity-font-style: bold; color: white; background-color: #5C6B78; }
+.level--2 { background-color: #2E6FA8; }
+.level--3 { background-color: #2F7A45; }
+.level--4 { background-color: #96610A; }
+.level--5 { background-color: #B3283A; }
+.pin__levels { flex-direction: row; align-items: center; margin-top: 3px; }
+.pin__levels Label { font-size: 13px; }
+.pin__caption { color: white; margin-right: 4px; }
+.legend { position: absolute; right: 16px; bottom: 42px; padding: 6px 12px; border-radius: 8px; background-color: rgba(255,255,255,0.94); border-width: 1px; border-color: var(--sub); }
+.legend__row { flex-direction: row; align-items: center; margin: 2px 0; }
+.legend Label { font-size: 14px; margin-right: 12px; }
+.legend .level { font-size: 12px; margin-right: 4px; }
+.legend .vehicle { position: relative; width: auto; margin: 0 5px 0 0; }

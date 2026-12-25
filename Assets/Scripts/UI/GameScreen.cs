@@ -13,11 +13,15 @@ namespace ChitoseGame.UI
     {
         public CityDefinition city;
         public MapView mapView;
+        public TownIcons icons;
         public int fareStep = 20, wageStep = 50;
 
         CityGame game;
         VisualElement root;
         MapPanel map;
+        TownLayer town;
+        TurnResult plan;
+        readonly Dictionary<string, (int bus, int waiting)> shownLevels = new Dictionary<string, (int, int)>();
         ResultDialog dialog;
         Action refreshRows;
 
@@ -28,6 +32,8 @@ namespace ChitoseGame.UI
             game = GameSession.Current;
             root = GetComponent<UIDocument>().rootVisualElement;
             map = new MapPanel(root, mapView, city);
+            town = new TownLayer(root, city, icons, game.State.seed);
+            Legend();
             dialog = new ResultDialog(root, city);
 
             root.Q<Button>("next").clicked += NextMonth;
@@ -37,7 +43,45 @@ namespace ChitoseGame.UI
             if (game.State.finished) ShowFinal();
         }
 
-        void LateUpdate() => map?.Update();
+        void LateUpdate()
+        {
+            if (map == null || !map.Ready) return;
+            map.Update();
+            town.Update(game.State, plan, Time.deltaTime, map.ZoomSize, map.ToPanel);
+            foreach (var a in city.areas)
+            {
+                var now = (town.BusLevel(a.id), town.WaitingLevel(a.id));
+                if (shownLevels.TryGetValue(a.id, out var shown) && shown == now) continue;
+                shownLevels[a.id] = now;
+                map.SetLevels(a.id, icons, now.Item1, now.Item2);
+            }
+        }
+
+        /// <summary>左下の説明。アイコンが入ると、丸の代わりにアイコンが出る。</summary>
+        void Legend()
+        {
+            var box = root.Q("legend");
+            var row = UiParts.Box(box, "legend__row");
+            void Item(string style, Texture2D icon, float width, string text)
+            {
+                var sample = UiParts.Box(row, ("vehicle " + style).Split(' '));
+                var image = UiParts.Box(sample, icon ? "vehicle__icon" : "vehicle__icon--plain");
+                if (icon) { image.style.backgroundImage = icon; image.style.width = width; image.style.height = width * icon.height / icon.width; }
+                UiParts.Text(row, text);
+            }
+            Item("vehicle--bus", icons.Bus(0), icons.busWidth, "バス");
+            Item("vehicle--train", icons.trainRapid, icons.trainWidth, "電車");
+            Item("vehicle--taxi", icons.taxiOccupied, icons.taxiWidth, "タクシー（乗客あり）");
+            Item("vehicle--taxi vehicle--empty", icons.taxiEmpty, icons.taxiWidth, "タクシー（空車）");
+            row = UiParts.Box(box, "legend__row");
+            UiParts.Text(row, "停留所の数字は待つ人（4人ごとに1段階）、バスと電車は乗車率");
+            for (int from = 1; from <= 5; from += 3)
+            {
+                row = UiParts.Box(box, "legend__row");
+                for (int level = from; level < from + 3 && level <= 5; level++) { TownLayer.Level(row, icons, level); UiParts.Text(row, Congestion.Labels[level - 1]); }
+            }
+            box.Query().ForEach(e => e.pickingMode = PickingMode.Ignore);
+        }
 
         void BuildRows()
         {
@@ -100,6 +144,7 @@ namespace ChitoseGame.UI
             refreshRows();
             var state = game.State;
             var forecast = state.finished ? state.history.Last() : game.Forecast();
+            plan = forecast;
 
             root.Q<Label>("stage").text = city.stages.Find(s => s.id == state.stageId).displayName;
             root.Q<Label>("month").text = game.Month + "月の計画";
