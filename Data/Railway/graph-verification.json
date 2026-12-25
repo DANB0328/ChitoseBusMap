@@ -1,0 +1,63 @@
+{
+  "result": "PASS",
+  "tracks": 205,
+  "nodes": 1036,
+  "edges": 1064,
+  "stations": [
+    {
+      "name": "追分",
+      "lat": 42.8737656,
+      "lon": 141.8105568,
+      "nearestMetres": 2.5340117622847247
+    },
+    {
+      "name": "早来",
+      "lat": 42.7654072,
+      "lon": 141.8141626,
+      "nearestMetres": 3.0950279880111027
+    },
+    {
+      "name": "安平",
+      "lat": 42.8144816,
+      "lon": 141.8252445,
+      "nearestMetres": 3.1261934299080814
+    },
+    {
+      "name": "南千歳",
+      "lat": 42.8085307,
+      "lon": 141.6749514,
+      "nearestMetres": 1.6413136752172937
+    },
+    {
+      "name": "長都",
+      "lat": 42.8523649,
+      "lon": 141.6227162,
+      "nearestMetres": 2.2909694644774947
+    },
+    {
+      "name": "新千歳空港",
+      "lat": 42.7878079,
+      "lon": 141.6808693,
+      "nearestMetres": 8.272989817681909
+    },
+    {
+      "name": "千歳",
+      "lat": 42.8282573,
+      "lon": 141.6518556,
+      "nearestMetres": 1.6138975664227506
+    }
+  ],
+  "boundaryConnections": 11,
+  "components": [
+    1029,
+    5,
+    2
+  ],
+  "junctions": 94,
+  "checks": [
+    "Node IDs retain OSM topology; no coordinate-based merging",
+    "All edges reference existing nodes",
+    "Clipped endpoints retain original way/segment/fraction",
+    "All seven station markers have a track candidate within 150m"
+  ]
+}

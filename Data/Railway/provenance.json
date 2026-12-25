@@ -1,0 +1,18 @@
+{
+  "original": {
+    "endpoint": "https://overpass-api.de/api/interpreter",
+    "retrieved_utc": "2026-12-24T13:03:31.088024+00:00",
+    "bbox": [
+      42.745,
+      141.605,
+      42.925,
+      141.855
+    ],
+    "osm_timestamp": "2026-12-24T13:00:06Z",
+    "elements": 53434
+  },
+  "derivedUtc": "2026-12-25T03:17:19.198586+00:00",
+  "sourceSha256": "5bce7a1b171993f5d7fe57f9dcddb1b5c342b901362d6a4ba66bb42ea100748d",
+  "license": "ODbL-1.0",
+  "supplement": "DNS failed; not used"
+}

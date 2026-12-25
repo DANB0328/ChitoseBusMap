@@ -60,3 +60,7 @@ python Tools/summarize_timetable.py <電車.csv> <バス.xlsx>
 | 直下の `README_*.md`、`Chitose_Map_Codex_Brief.md` | `Docs/` |
 
 C#の名前空間（`ChitoseMap`、`ChitoseDepot`、`ChitoseDemo`、`ChitoseShifts`）は変えていません。
+
+## 鉄道路線・駅データ
+
+実在線路の独立グラフと、Game/ChitoseMap共通の鉄道表示を追加しました。データ構造・出典・更新手順・未収録情報は [Docs/README_Railway.md](Docs/README_Railway.md) を参照してください。列車の運行・ダイヤは今回の実装に含みません。

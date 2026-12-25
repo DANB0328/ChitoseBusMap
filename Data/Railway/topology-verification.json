@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "allSevenStationsConnected": true,
+  "connectedComponentSizes": [
+    1029,
+    5,
+    2
+  ],
+  "isolatedComponents": [
+    {
+      "nodeIds": [
+        "node/8596938397",
+        "node/8596938396",
+        "node/8596938398",
+        "node/13253873921",
+        "node/8596938399"
+      ],
+      "trackIds": [
+        "way/926403140",
+        "way/926403142",
+        "way/926403143"
+      ]
+    },
+    {
+      "nodeIds": [
+        "node/13253874151",
+        "node/13253874150"
+      ],
+      "trackIds": [
+        "way/1444471597"
+      ]
+    }
+  ],
+  "interpretation": "Disconnected source geometry retained; no inferred repair. Connectivity is physical, not train operating authorization."
+}

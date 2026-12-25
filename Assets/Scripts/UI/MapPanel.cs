@@ -28,6 +28,10 @@ namespace ChitoseGame.UI
             {
                 var facility = city.facilities.Find(f => f.id == s.facilityId);
                 var pin = UiParts.Box(pins, "station");
+                // The shared rail overlay uses the source OSM station coordinates and labels.
+                // Keep this pin in the camera fit data, but avoid a second visible station label.
+                var rail = view.GetComponent<ChitoseMap.Railway.RailMapOverlay>();
+                if (rail != null && rail.Network != null) pin.style.display = DisplayStyle.None;
                 UiParts.Box(pin, "station__dot");
                 UiParts.Text(pin, facility.displayName, "station__name");
                 placed.Add((pin, facility.MapPosition));

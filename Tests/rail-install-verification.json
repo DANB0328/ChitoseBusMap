@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "existingChangedFiles": [
+    "LICENSE_CREDITS.txt",
+    "README.md",
+    "Assets/Scripts/UI/MapPanel.cs"
+  ],
+  "unchangedExistingFiles": 844,
+  "roadGraphUnchanged": true,
+  "scenesUnchanged": true,
+  "packagesAndSettingsUnchanged": true,
+  "checkedAt": "2026-12-25T12:23:06.489861"
+}

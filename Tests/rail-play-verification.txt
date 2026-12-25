@@ -1,0 +1,1 @@
+PASS: Game scene loads, RailMapOverlay loads graph, UI and three camera zoom/position views render. Hardware pan/zoom input not manually tested. Unity 6000.3.28f1
