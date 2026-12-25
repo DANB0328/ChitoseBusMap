@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "changedFiles": [
+    "Assets/ChitoseMap/Scripts/MapView.cs",
+    "Assets/ChitoseMap/Scripts/RouteEditorUI.cs",
+    "Assets/ChitoseDepot/Scripts/CompanyData.cs",
+    "Assets/ChitoseDepot/Scripts/CompanySession.cs",
+    "Assets/ChitoseDemo/Scripts/BusTrip.cs",
+    "Assets/ChitoseDemo/Scripts/DemoCityHud.cs",
+    "Assets/ChitoseDemo/Scripts/DemoGui.cs",
+    "Assets/ChitoseDemo/Scripts/DemoPlayProbe.cs",
+    "Assets/ChitoseDemo/Scripts/DemoRuntime.cs",
+    "Assets/ChitoseDemo/Scripts/DemoStandaloneSmoke.cs"
+  ],
+  "newFolder": "Assets/ChitoseShifts",
+  "backup": "C:\\Users\\UNIyu\\Documents\\ChatGPT\\ゲームプログラミング及び演習\\ChitoseBusMap-before-Shifts-20261225-091108.zip",
+  "unchangedProtectedFiles": 694,
+  "unchangedOriginalScripts": 38
+}

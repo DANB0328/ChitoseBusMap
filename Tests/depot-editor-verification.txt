@@ -1,4 +1,4 @@
-PASS 300 assertions (includes one missing-script check per object)
+PASS 285 assertions (includes one missing-script check per object)
 Depot scene is saved
 Scene references and Japanese font
 No missing script: Generated Depot
@@ -185,27 +185,6 @@ No missing script: parking-02
 No missing script: Parking line L
 No missing script: Parking line R
 No missing script: Parking stop
-No missing script: Bus 2
-No missing script: Bus body
-No missing script: Soft outline
-No missing script: Wheel
-No missing script: Wheel
-No missing script: Wing mirror
-No missing script: Soft outline
-No missing script: Side windows
-No missing script: Wheel
-No missing script: Wheel
-No missing script: Wing mirror
-No missing script: Soft outline
-No missing script: Side windows
-No missing script: Front windshield
-No missing script: Windshield shine
-No missing script: Rear glass
-No missing script: Roof
-No missing script: Roof vent
-No missing script: Headlight left
-No missing script: Headlight right
-No missing script: Company stripe
 No missing script: parking-03
 No missing script: Parking line L
 No missing script: Parking line R
@@ -258,9 +237,6 @@ No missing script: Locked expansion parcel
 No missing script: Yard shrub
 No missing script: Yard shrub
 No missing script: Yard shrub
-No missing script: Yard shrub
-No missing script: Yard shrub
-No missing script: Yard shrub
 No missing script: Depot Player
 No missing script: Shadow
 No missing script: Left boot
@@ -285,9 +261,18 @@ No missing script: Eye
 No missing script: Eye
 No missing script: Smile
 No missing script: Depot Camera
+No missing script: Demo Fuel Pump
+No missing script: Base
+No missing script: Pump body
+No missing script: White face
+No missing script: Display
+No missing script: Display shine
+No missing script: Nozzle
+No missing script: Hose
+No missing script: Fuel use point
 No missing script: Hand Authored Depot
 Three parking slots
-Two initial buses with unique identities
+One initial bus with unique identity
 Separate locked expansion parcel
 Reused 2D motor and collider configuration
 Reused follow camera and serialized target

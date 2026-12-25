@@ -59,6 +59,7 @@ namespace ChitoseMap
         }
         void Update()
         {
+            if(ChitoseShifts.ShiftManagementUI.Visible)return;
             if(Service==null||InputLocked||!view||ReadOnly)return;
             if(Input.GetKeyDown(KeyCode.Escape)){mode=Tool.Browse;moveDrag=null;preview=null;Status="地図操作に戻りました。編集中の路線は保持しています。";}
             var mouse=(Vector2)Input.mousePosition;
@@ -155,6 +156,7 @@ namespace ChitoseMap
         bool Button(float x,float y,float w,float h,string text,bool active=false){var old=GUI.backgroundColor;GUI.backgroundColor=active?new Color(.64f,.84f,.73f):new Color(.92f,.95f,.88f);bool hit=GUI.Button(new Rect(x,y,w,h),text,button);GUI.backgroundColor=old;return hit;}
         void OnGUI()
         {
+            if(ChitoseShifts.ShiftManagementUI.Visible)return;
             if(!view)return;Styles();GUI.depth=-5;float s=Scale;GUI.matrix=Matrix4x4.Scale(new Vector3(s,s,1));float H=Screen.height/s;
             DrawMarkers(s,H);Fill(new Rect(0,0,344,H),new Color(.98f,.975f,.94f,1));Fill(new Rect(343,0,2,H),new Color(.80f,.85f,.79f));
             GUI.Label(new Rect(20,20,310,34),"ちとせ バス路線工房",title);GUI.Label(new Rect(20,56,310,24),"道路をつないで、まちをつなごう。",small);

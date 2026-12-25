@@ -1,0 +1,50 @@
+PASS 48 checks
+Two initial drivers with unique IDs and fictional previous duty
+Full date parsing uses absolute minutes
+Invalid or ambiguous dates rejected
+23:00 to next 06:00 = 7h rest rejected
+23:00 to next 08:00 = 9h rest allowed with warning
+23:00 to next 10:00 = 11h rest no warning
+Rest boundary 539 minutes
+Rest boundary 540 minutes
+Rest warning boundary 540
+Rest boundary 659 minutes
+Rest warning boundary 659
+Rest boundary 660 minutes
+Rest warning boundary 660
+Duty limit 780 minutes
+Duty warning 780
+Duty limit 781 minutes
+Duty warning 781
+Duty limit 900 minutes
+Duty warning 900
+Duty limit 901 minutes
+Driverless departure rejected
+Past assignment rejected
+Missing saved route rejected
+Valid shift registered and assigned
+Driver, bus and route assigned together
+Departure before shift start rejected
+Normal shift can depart after advancing to start
+Route mismatch rejected
+Trip exceeding shift end rejected
+Same driver on overlapping second bus rejected
+Same bus on overlapping second driver rejected
+Adjacent driver duty without rest rejected
+Different driver and bus may overlap
+Planned assignment cancellation
+Driver becomes on duty at departure
+Cannot jump clock or cancel active work
+Actual end recorded after return
+Driver begins rest after actual return
+New work after return respects actual rest
+Clock cannot be rewound to bypass rest
+Save/reload preserves history and rest
+Interrupted active work recovered without dropping history
+Legacy migration preserves fuel, route and built facilities
+Migration is idempotent
+Driver availability window enforced
+Overnight duty 25th23:00 to 26th07:00 valid
+Overnight duty followed by 7h rest rejected
+Departure rechecks history changed after registration
+Unity 6000.3.28f1

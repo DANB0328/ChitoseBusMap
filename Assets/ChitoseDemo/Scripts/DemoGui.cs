@@ -15,7 +15,8 @@ namespace ChitoseDemo
             }
             GUI.depth=depth;GUI.matrix=Matrix4x4.Scale(new Vector3(Scale,Scale,1));
         }
-        public static void Card(Rect r,Color color){var old=GUI.color;GUI.color=color;GUI.DrawTexture(r,rounded);GUI.color=old;}
+        public static void Card(Rect r,Color color){var old=GUI.color;GUI.color=color;GUI.Box(r,GUIContent.none,new GUIStyle{border=new RectOffset(6,6,6,6),normal={background=rounded}});GUI.color=old;}
         public static bool Btn(Rect r,string text,bool selected=false){var old=GUI.backgroundColor;GUI.backgroundColor=selected?new Color(.69f,.86f,.76f):new Color(.88f,.93f,.83f);bool result=GUI.Button(r,text,Button);GUI.backgroundColor=old;return result;}
     }
 }
+

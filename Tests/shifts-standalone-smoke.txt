@@ -1,0 +1,22 @@
+PASS 20 checks
+Depot and initial bus loaded from built data
+Walk through door into yard in Windows player
+Construct and persist parking in Windows player
+PC interaction in Windows player
+Scene loaded in Windows build
+Create editable route in built player
+Built player rejects driverless departure
+Built PC form rejects insufficient rest
+Start saved route with valid working driver
+Scene loaded in Windows build
+Bus exits depot via gate into city
+Background bus progresses while city is hidden
+Scene loaded in Windows build
+PC and M map share active driver
+Quick map is read-only and shares trip state
+Scene loaded in Windows build
+Terminate service and return via roads
+Bus returned and parked in Windows player
+Return persists actual work and deadhead
+Refuel and save in Windows player
+Unity Windows Player 6000.3.28f1

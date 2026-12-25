@@ -48,7 +48,9 @@ namespace ChitoseDemo
         public BusRecord bus;public BusRoute route;public RoadAnchor portal;public RoadJourney deadhead,service,home,current;
         public float progress,dwell;public int nextStop;public bool cityVisible;public Vector2 cityPosition,yardPosition;public Vector2 direction=Vector2.up;
         public float cityMetresPerSecond=12,cityTimeFactor=20,yardMetresPerSecond=3,stopSeconds=3,litresPerKm=.35f;
-        public double deadheadMinutes,serviceMinutes,yardMinutes;public float travelledKm;
+        public double deadheadMinutes,serviceMinutes,yardMinutes,stopMinutes;
+        public double ElapsedMinutes=>deadheadMinutes+serviceMinutes+yardMinutes+stopMinutes;
+        public double EstimatedMinutes=>(deadhead.Length+service.Length+home.Length)*100/cityMetresPerSecond/60+2*37.8/yardMetresPerSecond/60+service.stops.Count*stopSeconds/60+.5;public float travelledKm;
         readonly List<Vector2> outward=new List<Vector2>{new Vector2(-11,-8),new Vector2(-11,-2.5f),new Vector2(5.8f,-2.5f),new Vector2(5.8f,-18)};
         List<Vector2> yardPath;int yardTarget;
         public bool Active=>bus.state!=BusOperatingState.Parked&&bus.state!=BusOperatingState.Maintenance;
@@ -95,7 +97,7 @@ namespace ChitoseDemo
             }
             if(bus.state==BusOperatingState.AtStop)
             {
-                dwell-=realSeconds;if(dwell>0)return;
+                stopMinutes+=Mathf.Min(dwell,realSeconds)/60;dwell-=realSeconds;if(dwell>0)return;
                 if(nextStop==service.stops.Count-1){RoadStart(home,BusOperatingState.Returning);if(home.Length<.00001f)EnterYard();}
                 else {int completed=nextStop;nextStop++;current=service;progress=service.stops[completed].distance;bus.state=BusOperatingState.InService;}
                 return;

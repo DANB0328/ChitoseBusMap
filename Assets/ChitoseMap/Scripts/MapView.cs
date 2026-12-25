@@ -39,6 +39,7 @@ namespace ChitoseMap
         }
         void Update()
         {
+            if(ChitoseShifts.ShiftManagementUI.Visible)return;
             if(!Application.isPlaying||!mapCamera)return;
             var mouse=(Vector2)Input.mousePosition;
             bool routing=routeEditor&&routeEditor.isActiveAndEnabled;

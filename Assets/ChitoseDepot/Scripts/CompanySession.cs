@@ -31,7 +31,7 @@ namespace ChitoseDepot
         }
         void Awake()
         {
-            if(Instance&&Instance!=this){Destroy(gameObject);return;}Instance=this;DontDestroyOnLoad(gameObject);Data=CompanyData.CreateInitial();gameObject.AddComponent<ChitoseDemo.DemoRuntime>();gameObject.AddComponent<ChitoseDemo.DemoCityHud>();
+            if(Instance&&Instance!=this){Destroy(gameObject);return;}Instance=this;DontDestroyOnLoad(gameObject);Data=CompanyData.CreateInitial();gameObject.AddComponent<ChitoseDemo.DemoRuntime>();gameObject.AddComponent<ChitoseDemo.DemoCityHud>();gameObject.AddComponent<ChitoseShifts.ShiftManagementUI>();
         }
         public void ReplaceCompany(CompanyData data){Data=data;}
         public bool OpenCity(){return OpenCity(false);}
@@ -63,7 +63,7 @@ namespace ChitoseDepot
         }
         void Update()
         {
-            if(Busy)return;
+            if(Busy||ChitoseShifts.ShiftManagementUI.Visible)return;
             if(InDepot&&Input.GetKeyDown(KeyCode.M))OpenCity(true);
             else if(!InDepot&&QuickMap&&(Input.GetKeyDown(KeyCode.M)||Input.GetKeyDown(KeyCode.Escape)))ReturnToDepot();
         }
@@ -78,7 +78,7 @@ namespace ChitoseDepot
             GUI.depth=-20;float scale=Mathf.Min(Screen.width/1600f,Screen.height/900f);GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));float width=Screen.width/scale;
             if(!InDepot)
             {
-                var old=GUI.backgroundColor;GUI.backgroundColor=new Color(.82f,.91f,.84f);GUI.enabled=!Busy;
+                var old=GUI.backgroundColor;GUI.backgroundColor=new Color(.82f,.91f,.84f);GUI.enabled=!Busy&&!ChitoseShifts.ShiftManagementUI.Visible;
                 if(GUI.Button(new Rect(width-368,27,275,43),QuickMap?"← 簡易マップを閉じる (M / Esc)":"← 営業所へ戻る",button))ReturnToDepot();GUI.enabled=true;GUI.backgroundColor=old;
             }
             if(Busy)GUI.Label(new Rect(width/2-170,130,400,45),"マップを切り替えています…",label);

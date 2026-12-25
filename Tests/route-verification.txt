@@ -26,4 +26,4 @@ Actual sample route calculated
 Rendered polyline retains every road segment; no simplification
 Every actual sample leg is a directed OSM segment with exact endpoints
 Actual route: 10.954 km / 187 segment steps
-Unity 6000.3.28f1 / 2026-12-24T22:53:02.1852928+09:00
+Unity 6000.3.28f1 / 2026-12-25T09:30:07.9495194+09:00
