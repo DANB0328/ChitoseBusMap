@@ -1,17 +1,47 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <Style src="Style.uss" />
   <ui:VisualElement name="root" class="root title">
-    <ui:Label text="ちとせ交通配分シミュレーター" class="title__name" />
-    <ui:Label text="限られた運転手とお金で、1年間、千歳のみんなの足を守ろう" class="title__lead" />
-    <ui:VisualElement name="stages" class="row" />
-    <ui:VisualElement class="howto">
-      <ui:Label text="遊び方" class="bold" />
-      <ui:Label text="1. バスの本数、運賃、運転手の時給を決める" />
-      <ui:Label text="2.「1か月進める」を押して、町の結果を見る" />
-      <ui:Label name="goal" />
+
+    <!-- タイトル画面：題名・サブタイトル・路線とバスのイラスト・「はじめる」だけ -->
+    <ui:VisualElement name="title-screen" class="title-screen">
+      <ui:Label text="ちとせ交通配分シミュレーター" class="title__name" />
+      <ui:Label text="限られた運転手とお金で、1年間、千歳のみんなの足を守ろう" class="title__lead" />
+
+      <ui:VisualElement class="route-strip" picking-mode="Ignore">
+        <ui:VisualElement class="route-strip__line" />
+        <ui:VisualElement class="route-strip__stop">
+          <ui:Label text="長都" class="route-strip__label" />
+          <ui:VisualElement class="route-strip__dot" />
+        </ui:VisualElement>
+        <ui:VisualElement class="route-strip__stop">
+          <ui:Label text="千歳" class="route-strip__label" />
+          <ui:VisualElement class="route-strip__dot" />
+        </ui:VisualElement>
+        <ui:Label text="🚌" class="route-strip__bus" />
+        <ui:VisualElement class="route-strip__stop">
+          <ui:Label text="南千歳" class="route-strip__label" />
+          <ui:VisualElement class="route-strip__dot" />
+        </ui:VisualElement>
+        <ui:VisualElement class="route-strip__stop">
+          <ui:Label text="新千歳空港" class="route-strip__label" />
+          <ui:VisualElement class="route-strip__dot" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:Button name="start" text="はじめる" class="button button--main title__start" />
+      <ui:Label text="地図データ © OpenStreetMap contributors (ODbL)" class="title__foot" />
     </ui:VisualElement>
-    <ui:Button name="resume" class="button button--main" style="width: 460px;" />
-    <ui:Label name="message" class="title__foot" />
-    <ui:Label text="地図データ © OpenStreetMap contributors (ODbL)　／　TEAM_OKA" class="title__foot" />
+
+    <!-- ステージ選択画面：「はじめる」でこちらへ切り替わる -->
+    <ui:VisualElement name="stage-screen" class="stage-screen hidden">
+      <ui:Button name="back" text="← タイトルへ" class="button button--ghost stage-screen__back" />
+      <ui:Label text="ステージを選ぼう" class="stage-screen__name" />
+      <ui:Label text="ヒントの多さが違うよ。どれも1年間・12か月進めるよ" class="stage-screen__lead" />
+      <ui:VisualElement name="stages" class="row title__stages" />
+      <ui:Button name="resume" class="button button--main title__resume" />
+      <ui:Label name="message" class="title__message" />
+      <ui:Label text="地図データ © OpenStreetMap contributors (ODbL)" class="title__foot" />
+    </ui:VisualElement>
+
   </ui:VisualElement>
 </ui:UXML>

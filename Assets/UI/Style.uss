@@ -52,6 +52,8 @@ Label { margin: 0; padding: 0; }
 .pin { position: absolute; width: 190px; margin-left: 48px; margin-top: -30px; padding: 6px 10px; border-radius: 10px; background-color: var(--navy); border-width: 3px; border-color: white; align-items: center; }
 .pin__name { color: white; font-size: 16px; -unity-font-style: bold; }
 .pin__info { color: #FFE0A0; font-size: 15px; }
+.pin Label { color: white; }
+.pin .pin__info { color: #FFE0A0; }
 .pin--bad { border-color: #FF7A6B; }
 .pin--focus { border-color: var(--yellow); scale: 1.06; }
 .station { position: absolute; width: 130px; margin-left: -65px; margin-top: -7px; align-items: center; }
@@ -105,45 +107,35 @@ Label { margin: 0; padding: 0; }
 .cell--name { flex-grow: 2; -unity-text-align: middle-left; padding-left: 8px; -unity-font-style: bold; }
 .verdict { font-size: 46px; -unity-font-style: bold; -unity-text-align: middle-center; margin: 4px 0 8px 0; }
 
-/* タイトル */
-.title { background-color: var(--navy); align-items: center; justify-content: center; }
-.title__name { color: white; font-size: 58px; -unity-font-style: bold; }
-.title__lead { color: #D6DEEE; font-size: 21px; margin: 8px 0 30px 0; }
-.stage { width: 340px; margin: 0 12px; padding: 22px; border-radius: 14px; background-color: white; }
-.stage__name { font-size: 28px; -unity-font-style: bold; color: var(--navy); }
-.stage__level { font-size: 16px; -unity-font-style: bold; color: var(--teal); }
-.stage__text { height: 82px; margin: 10px 0; font-size: 17px; white-space: normal; }
-.howto { width: 1068px; margin: 26px 0 22px 0; padding: 14px 24px; border-radius: 12px; background-color: var(--navy-light); }
-.howto Label { color: white; font-size: 18px; margin: 3px 0; }
-.title__foot { color: #B9C5DC; font-size: 14px; margin-top: 16px; }
+/* タイトル画面とステージ選択画面（同じTitleシーン内で切り替える） */
+.title { background-color: var(--navy); }
+.title-screen { flex-grow: 1; align-items: center; justify-content: center; padding: 40px 80px 28px 80px; }
+.title__name { color: white; font-size: 78px; -unity-font-style: bold; -unity-text-align: middle-center; }
+.title__lead { color: #BED2E6; font-size: 30px; margin-top: 28px; -unity-text-align: middle-center; }
+.route-strip { width: 1280px; height: 120px; flex-direction: row; align-items: flex-end; justify-content: space-between; margin: 92px 0 72px 0; }
+.route-strip__line { position: absolute; left: 40px; right: 40px; bottom: 14px; height: 8px; border-radius: 4px; background-color: #2DB4A5; }
+.route-strip__stop { width: 240px; align-items: center; }
+.route-strip__label { color: #D2E6F5; font-size: 27px; -unity-font-style: bold; margin-bottom: 20px; }
+.route-strip__dot { width: 28px; height: 28px; border-radius: 14px; background-color: white; border-width: 6px; border-color: #2DB4A5; }
+.route-strip__bus { font-size: 56px; margin-bottom: 24px; }
+.title__start { width: 490px; height: 88px; border-radius: 26px; font-size: 40px; }
+.title__foot { color: #91AAC8; font-size: 18px; margin-top: 42px; -unity-text-align: middle-center; }
 
-/* 町を走る乗り物。アイコンは Assets/Data/TownIcons.asset に入れる。空の間は無地の丸で示す */
-.map__clock { font-size: 22px; -unity-font-style: bold; color: #FFD27A; margin-right: 14px; }
-.vehicle { position: absolute; left: 0; top: 0; width: 120px; margin-left: -60px; margin-top: -9px; align-items: center; }
-.vehicle__icon--plain { width: 16px; height: 16px; border-radius: 8px; border-width: 2px; border-color: white; background-color: var(--navy); }
-.vehicle--bus .vehicle__icon--plain { width: 20px; height: 20px; border-radius: 10px; background-color: #D9481C; }
-.vehicle--train .vehicle__icon--plain { width: 20px; height: 20px; border-radius: 4px; background-color: #4B3FA8; }
-.vehicle--taxi .vehicle__icon--plain { width: 12px; height: 12px; border-radius: 6px; border-color: #1B2A4A; background-color: #F2B33D; }
-.vehicle--taxi.vehicle--empty .vehicle__icon--plain { background-color: white; }
-.vehicle__name { margin-top: 1px; padding: 0 4px; border-radius: 3px; font-size: 12px; -unity-font-style: bold; background-color: #4B3FA8; color: white; }
-.arrival { position: absolute; left: 0; top: 0; width: 80px; margin-left: -40px; -unity-text-align: middle-center; font-size: 17px; -unity-font-style: bold; color: #4B3FA8; -unity-text-outline-width: 0; background-color: rgba(255,255,255,0.9); border-radius: 6px; }
-.place { position: absolute; left: 0; top: 0; padding: 1px 7px; margin-top: 6px; margin-left: 6px; border-radius: 4px; font-size: 14px; -unity-font-style: bold; background-color: white; border-width: 1px; border-color: var(--sub); color: var(--ink); }
-.place--left { margin-left: -84px; margin-top: -4px; }
-.stop { position: absolute; left: 0; top: 0; width: 180px; height: 40px; margin-left: -90px; margin-top: -36px; align-items: center; justify-content: flex-end; }
-.stop__sign { flex-direction: row; align-items: center; padding: 1px 2px; border-radius: 6px; background-color: var(--navy); }
-.stop__level { flex-direction: row; }
-.stop__caption { font-size: 12px; color: white; margin: 0 4px; }
-.stop__dot { width: 8px; height: 8px; margin-top: 1px; border-radius: 2px; border-width: 1px; border-color: white; background-color: var(--navy); }
-.level { padding: 0 6px; border-radius: 5px; font-size: 13px; -unity-font-style: bold; color: white; background-color: #5C6B78; }
-.level--2 { background-color: #2E6FA8; }
-.level--3 { background-color: #2F7A45; }
-.level--4 { background-color: #96610A; }
-.level--5 { background-color: #B3283A; }
-.pin__levels { flex-direction: row; align-items: center; margin-top: 3px; }
-.pin__levels Label { font-size: 13px; }
-.pin__caption { color: white; margin-right: 4px; }
-.legend { position: absolute; right: 16px; bottom: 42px; padding: 6px 12px; border-radius: 8px; background-color: rgba(255,255,255,0.94); border-width: 1px; border-color: var(--sub); }
-.legend__row { flex-direction: row; align-items: center; margin: 2px 0; }
-.legend Label { font-size: 14px; margin-right: 12px; }
-.legend .level { font-size: 12px; margin-right: 4px; }
-.legend .vehicle { position: relative; width: auto; margin: 0 5px 0 0; }
+.stage-screen { flex-grow: 1; align-items: center; padding: 42px 80px 24px 80px; }
+.stage-screen__back { position: absolute; left: 64px; top: 48px; width: 188px; height: 56px; border-radius: 28px; font-size: 23px; }
+.stage-screen__name { color: white; font-size: 56px; -unity-font-style: bold; -unity-text-align: middle-center; }
+.stage-screen__lead { color: #BED2E6; font-size: 24px; margin: 18px 0 44px 0; -unity-text-align: middle-center; }
+.title__stages { align-items: stretch; }
+.stage { width: 390px; margin: 0 22px; padding: 34px; border-radius: 24px; background-color: #F8FAFC; border-width: 2px; border-color: #D2DCE8; }
+.stage__level { font-size: 23px; -unity-font-style: bold; color: var(--teal); }
+.stage__name { font-size: 47px; -unity-font-style: bold; color: var(--ink); margin: 14px 0 42px 0; }
+.stage__hint-row { flex-direction: row; align-items: center; justify-content: space-between; }
+.stage__hint { font-size: 27px; -unity-font-style: bold; color: #233755; }
+.stage__dots { flex-direction: row; }
+.stage__dot { width: 30px; height: 30px; border-radius: 15px; background-color: #CDD7E4; margin-left: 14px; }
+.stage__dot--on { background-color: var(--yellow); }
+.stage__text { height: 58px; margin: 26px 0 24px 0; font-size: 18px; line-height: 1.4; white-space: normal; color: #4B5A6E; }
+.stage .button { height: 54px; border-radius: 14px; font-size: 22px; }
+.title__resume { width: 660px; height: 74px; margin-top: 54px; border-radius: 22px; font-size: 34px; }
+.title__message { color: #B9C5DC; font-size: 16px; margin-top: 10px; -unity-text-align: middle-center; }
+.stage-screen .title__foot { margin-top: 22px; }
