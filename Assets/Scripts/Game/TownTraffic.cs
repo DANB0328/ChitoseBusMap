@@ -32,6 +32,8 @@ namespace ChitoseGame
         /// <summary>エリアの一周の、停留所ごとに待っている人数。</summary>
         readonly Dictionary<string, float[]> waiting;
         bool warm;
+        int eventTurn;
+        List<EventDefinition> events;
         readonly CityDefinition city;
         readonly System.Random random;
         readonly Dictionary<string, List<TownPaths.TaxiRoad>> roadsFrom;
@@ -69,7 +71,7 @@ namespace ChitoseGame
                 foreach (var w in waiting.Values) Array.Clear(w, 0, w.Length);
             }
             MoveBuses(state, plan, minutes);
-            MoveTrains(before);
+            MoveTrains(state, before);
             MoveTaxis(state, plan, minutes);
         }
 
@@ -102,6 +104,8 @@ namespace ChitoseGame
             buses.Clear();
             int needed = state.areas.Sum(a => city.Area(a.areaId).BusesNeeded(a.busesPerHour)), operable = state.bus.Operable(city.driversPerVehicle);
             float running = needed == 0 ? 0 : Mathf.Min(1, (float)operable / needed);
+            float slow = 1;
+            foreach (var e in Events(state)) slow /= 1 - e.busCut;
             foreach (var service in state.areas)
             {
                 var area = city.Area(service.areaId);
@@ -110,7 +114,7 @@ namespace ChitoseGame
                 float load = result.crowding * Rush / city.simulation.peakFactor;
                 Arrive(line, result, minutes);
                 int count = Mathf.RoundToInt(area.BusesNeeded(service.busesPerHour) * running);
-                float round = area.roundTripMinutes * line.lines;
+                float round = area.roundTripMinutes * line.lines * slow; // 雪の日は、1周に時間がかかる
                 for (int i = 0; i < count; i++)
                 {
                     float at = Mathf.Repeat(Minute + round * i / count, round);
@@ -263,17 +267,27 @@ namespace ChitoseGame
             throw new InvalidOperationException("タクシーの道がつながっていません：" + from + "→" + to);
         }
 
-        void MoveTrains(float before)
+        List<EventDefinition> Events(GameState state)
+        {
+            if (eventTurn != state.turn) { eventTurn = state.turn; events = city.EventsAt(eventTurn); }
+            return events;
+        }
+
+        void MoveTrains(GameState state, float before)
         {
             trains.Clear();
             arrivals.Clear();
-            foreach (var t in paths.trains)
+            float delay = 0, open = 1;
+            foreach (var e in Events(state)) { delay += e.trainDelayMinutes; open *= 1 - e.trainCut; }
+            for (int n = 0; n < paths.trains.Length; n++)
             {
-                if (t.Position(paths.Rail(t.line), Minute, out float distance)) trains.Add(new Train { type = t.Type, position = paths.Rail(t.line).Path.Position(distance), level = t.Crowding(Minute) });
+                var t = paths.trains[n];
+                if (n * 37 % 100 >= open * 100) continue; // 運休。毎日同じ便
+                if (t.Position(paths.Rail(t.line), Minute - delay, out float distance)) trains.Add(new Train { type = t.Type, position = paths.Rail(t.line).Path.Position(distance), level = t.Crowding(Minute - delay) });
                 for (int i = 0; i < t.minutes.Length; i++)
                 {
                     // 新千歳空港から出る電車では、だれも降りない。
-                    if (t.minutes[i] <= before || t.minutes[i] > Minute || t.toSapporo && t.stations[i] == 3) continue;
+                    if (t.minutes[i] + delay <= before || t.minutes[i] + delay > Minute || t.toSapporo && t.stations[i] == 3) continue;
                     var station = city.stations[t.stations[i]];
                     if (random.NextDouble() < station.arrivalChance) arrivals.Add(new Arrival { station = t.stations[i], people = random.Next(station.minArrivals, station.maxArrivals + 1) });
                 }

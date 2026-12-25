@@ -1,0 +1,15 @@
+/* どの端末でも画面を16:9（3840×2160と同じ比率）に保つ。余った所は黒い帯になる。
+   画面の中は 1600×900 の目盛りで作り、PanelSettings が端末の大きさに合わせて拡大する。 */
+.root { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; margin-left: -800px; margin-top: -450px; }
+.bars { position: absolute; left: -2000px; right: -2000px; top: -2000px; bottom: -2000px; border-width: 2000px; border-color: black; }
+
+/* 遊び方の「？」 */
+.help-button { width: 48px; height: 48px; margin: 0; padding: 0; border-width: 0; border-radius: 24px; font-size: 26px; -unity-font-style: bold; background-color: var(--yellow); color: var(--navy); }
+.help-button:hover { background-color: #FFC95C; }
+.help-button--corner { position: absolute; right: 56px; top: 48px; width: 60px; height: 60px; border-radius: 30px; font-size: 32px; }
+.help { width: 960px; }
+.help__body { height: 400px; padding: 22px 32px; }
+.help__line { font-size: 20px; white-space: normal; margin-bottom: 12px; color: var(--ink); }
+.help__foot { flex-direction: row; align-items: center; padding: 0 32px 24px 32px; }
+.help__foot .button { width: 200px; height: 54px; }
+.help__page { flex-grow: 1; font-size: 18px; color: var(--sub); -unity-text-align: middle-center; }

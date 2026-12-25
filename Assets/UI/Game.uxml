@@ -1,5 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <Style src="Style.uss" />
+  <Style src="Game.uss" />
+  <Style src="Frame.uss" />
   <ui:VisualElement name="root" class="root">
     <ui:VisualElement class="topbar row">
       <ui:VisualElement class="topbar__block">
@@ -15,11 +17,16 @@
         <ui:Label name="funds" class="topbar__value" />
       </ui:VisualElement>
       <ui:VisualElement class="topbar__block">
-        <ui:Label text="今月の収支の予想" class="topbar__label" />
+        <ui:Label name="balance-title" text="今月の収支の予想" class="topbar__label" />
         <ui:Label name="balance" class="topbar__value" />
       </ui:VisualElement>
+      <ui:VisualElement class="news">
+        <ui:Label name="news-now" class="news__now" />
+        <ui:Label name="news-next" class="news__next" />
+      </ui:VisualElement>
       <ui:VisualElement class="grow" />
-      <ui:Button name="quit" text="保存してタイトルへ" class="button button--ghost" />
+      <ui:Button name="quit" text="保存してタイトルへ" class="button button--ghost" style="margin-right: 14px;" />
+      <ui:Button name="help" text="？" class="help-button" />
     </ui:VisualElement>
     <ui:VisualElement class="body">
       <ui:VisualElement class="grow">
@@ -29,36 +36,52 @@
           <ui:VisualElement name="pins" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;" />
           <ui:VisualElement picking-mode="Ignore" class="map__help row">
             <ui:Label name="clock" picking-mode="Ignore" class="map__clock" />
-            <ui:Label text="ドラッグで移動、ホイールで拡大・縮小" picking-mode="Ignore" />
+            <ui:Label text="町の時刻（点数には関係しません）" picking-mode="Ignore" />
           </ui:VisualElement>
-          <ui:VisualElement name="legend" picking-mode="Ignore" class="legend" />
+          <ui:VisualElement name="legend" picking-mode="Ignore" class="legend">
+            <ui:Button name="legend-toggle" class="legend__toggle" />
+            <ui:VisualElement name="legend-body" picking-mode="Ignore" class="hidden" />
+          </ui:VisualElement>
+          <ui:VisualElement name="run" picking-mode="Ignore" class="run hidden">
+            <ui:VisualElement picking-mode="Ignore" class="run__box">
+              <ui:Label name="run-date" picking-mode="Ignore" class="run__date" />
+              <ui:Label name="run-event" picking-mode="Ignore" class="run__event" />
+              <ui:VisualElement picking-mode="Ignore" class="run__bar">
+                <ui:VisualElement name="run-fill" picking-mode="Ignore" class="run__fill" />
+              </ui:VisualElement>
+            </ui:VisualElement>
+          </ui:VisualElement>
           <ui:VisualElement class="map__zoom">
             <ui:Button name="zoom-in" text="＋" class="button" />
             <ui:Button name="zoom-out" text="－" class="button" />
             <ui:Button name="zoom-reset" text="全体" class="button" style="font-size: 15px;" />
           </ui:VisualElement>
           <ui:Label name="credit" text="© OpenStreetMap contributors ／ バス停：国土数値情報（国土交通省）を加工" class="credit" />
+          <ui:Button name="panel-tab" class="panel-tab" />
         </ui:VisualElement>
-        <ui:VisualElement name="scores" class="scores" />
       </ui:VisualElement>
-      <ui:VisualElement class="panel">
+      <ui:ScrollView name="panel" horizontal-scroller-visibility="Hidden" class="panel">
         <ui:VisualElement class="card">
-          <ui:VisualElement class="row" style="height: 34px;">
-            <ui:Label text="1. バスの本数（1時間）" class="card__title grow" />
+          <ui:VisualElement class="row">
+            <ui:Button name="areas-fold" class="fold grow" />
             <ui:Label name="buses" class="badge" />
           </ui:VisualElement>
           <ui:VisualElement name="areas" />
         </ui:VisualElement>
         <ui:VisualElement class="card">
-          <ui:Label text="2. 運賃" class="card__title" style="height: 30px;" />
+          <ui:Button name="fares-fold" class="fold" />
           <ui:VisualElement name="fares" />
         </ui:VisualElement>
         <ui:VisualElement class="card">
-          <ui:Label text="3. 運転手の時給" class="card__title" style="height: 30px;" />
+          <ui:Button name="wages-fold" class="fold" />
           <ui:VisualElement name="wages" />
         </ui:VisualElement>
         <ui:VisualElement name="advice" class="card advice" />
-        <ui:VisualElement class="grow" />
+      </ui:ScrollView>
+    </ui:VisualElement>
+    <ui:VisualElement class="bottom">
+      <ui:VisualElement name="scores" class="scores" />
+      <ui:VisualElement class="next">
         <ui:Label name="notice" class="notice" />
         <ui:Button name="next" class="button button--main" />
       </ui:VisualElement>
@@ -71,5 +94,6 @@
         <ui:VisualElement name="dialog-body" class="dialog__body" />
       </ui:VisualElement>
     </ui:VisualElement>
+    <ui:VisualElement picking-mode="Ignore" class="bars" />
   </ui:VisualElement>
 </ui:UXML>

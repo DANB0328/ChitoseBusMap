@@ -11,7 +11,7 @@ namespace ChitoseGame.Editor
     {
         static int passed;
         static void Check(bool ok, string label) { if (!ok) throw new Exception("1か月の計算の検証に失敗：" + label); passed++; }
-        static CityGame New(CityDefinition city, int seed = 0) => CityGame.StartNew(city, city.stages[0].id, seed);
+        static CityGame New(CityDefinition city, int seed = 0) => CityGame.StartNew(city, city.stages[1].id, seed); // すべて操作できるステージ
         static AreaResult Of(TurnResult r, string id) => r.areas.Find(a => a.areaId == id);
 
         [MenuItem("Chitose Game/1か月の計算の自動検証")]
@@ -22,6 +22,7 @@ namespace ChitoseGame.Editor
             Effects(city);
             Drivers(city);
             Consistency(city);
+            Events(city);
             Difficulty(city);
             Debug.Log("CHITOSE_MONTH_OK " + passed + "項目");
         }
@@ -107,6 +108,29 @@ namespace ChitoseGame.Editor
                     Check(new[] { r.fairness, r.continuity, r.satisfaction, r.finance }.All(s => s >= 0 && s <= 100), "極端な操作でも点数は0〜100");
                 Check(CityGame.TryResume(city, JsonUtility.FromJson<GameState>(JsonUtility.ToJson(x.State)), out _, out var error), "極端な操作でもセーブを読める：" + error);
             }
+        }
+
+        static void Events(CityDefinition city)
+        {
+            var none = UnityEngine.Object.Instantiate(city);
+            none.events.Clear();
+            TurnResult At(CityDefinition c, int month) { var g = New(c); g.State.turn = month; return g.Forecast(); }
+            for (int month = 1; month <= 12; month++)
+            {
+                TurnResult with = At(city, month), without = At(none, month);
+                float buses = with.areas.Sum(a => a.busesPerHour) / without.areas.Sum(a => a.busesPerHour);
+                Check(Mathf.Approximately(buses, month == 1 ? .9f : month == 2 || month == 12 ? .8f : 1), month + "月のバスの本数");
+                Check(month == 2 || month == 12 ? with.arrivals < without.arrivals : Mathf.Approximately(with.arrivals, without.arrivals), month + "月に電車で来る人");
+                foreach (var a in city.areas)
+                {
+                    if (month == 2 || month == 12) continue; // 電車で来る人も減るので、ほかの月だけ比べる
+                    float rise = Of(with, a.id).demand / Of(without, a.id).demand, want = month == 3 ? 1.2f : month >= 4 && a.id == "area-airport" ? 1.3f : 1;
+                    Check(Mathf.Abs(rise - want) < .001f, month + "月の" + a.displayName + "の利用者");
+                }
+            }
+            Check(At(city, 2).satisfaction < At(none, 2).satisfaction, "大雪の月は満足度が下がる");
+            Check(city.EventsStarting(12).Count == 1 && city.EventsStarting(13).Count == 0 && city.EventsStarting(5).Count == 0, "できごとの予告");
+            UnityEngine.Object.DestroyImmediate(none);
         }
 
         static void Difficulty(CityDefinition city)

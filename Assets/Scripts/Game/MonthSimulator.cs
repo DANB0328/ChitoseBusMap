@@ -20,11 +20,13 @@ namespace ChitoseGame
             int needed = state.areas.Sum(a => city.Area(a.areaId).BusesNeeded(a.busesPerHour));
             int operable = state.bus.Operable(city.driversPerVehicle);
             float running = needed == 0 ? 1 : Mathf.Min(1, (float)operable / needed);
+            var events = city.EventsAt(state.turn);
+            foreach (var e in events) running *= 1 - e.busCut;
 
             foreach (var service in state.areas)
-                result.areas.Add(BusDay(city, state, service, running, Arrivals(city, service.areaId, random)));
+                result.areas.Add(BusDay(city, state, service, running, Arrivals(city, service.areaId, events, random), events));
             result.arrivals = result.areas.Sum(a => a.arrivals);
-            ShareTaxis(city, state, result.areas);
+            ShareTaxis(city, state, result.areas, events);
             foreach (var a in result.areas) Satisfaction(city, state, a);
 
             Money(city, state, result, running);
@@ -35,13 +37,14 @@ namespace ChitoseGame
         }
 
         /// <summary>1日に駅で降りる市外からの人数。電車1本ごとに、降りるかどうかを確率で決める。</summary>
-        static float Arrivals(CityDefinition city, string areaId, System.Random random)
+        static float Arrivals(CityDefinition city, string areaId, List<EventDefinition> events, System.Random random)
         {
-            float total = 0;
+            float total = 0, open = 1;
+            foreach (var e in events) open *= 1 - e.trainCut;
             foreach (var s in city.stations)
             {
                 if (city.facilities.Find(f => f.id == s.facilityId).areaId != areaId) continue;
-                int trains = s.trainsPerDay * city.simulation.daysPerMonth;
+                int trains = Mathf.RoundToInt(s.trainsPerDay * city.simulation.daysPerMonth * open);
                 if (random == null) { total += trains * s.arrivalChance * (s.minArrivals + s.maxArrivals) / 2f; continue; }
                 for (int i = 0; i < trains; i++)
                     if (random.NextDouble() < s.arrivalChance) total += random.Next(s.minArrivals, s.maxArrivals + 1);
@@ -49,12 +52,13 @@ namespace ChitoseGame
             return total / city.simulation.daysPerMonth;
         }
 
-        static AreaResult BusDay(CityDefinition city, GameState state, AreaService service, float running, float arrivals)
+        static AreaResult BusDay(CityDefinition city, GameState state, AreaService service, float running, float arrivals, List<EventDefinition> events)
         {
             var rule = city.simulation;
             var area = city.Area(service.areaId);
             float perHour = service.busesPerHour * running;
             float demand = area.dailyTrips * service.demandRate + arrivals * rule.arrivalShare;
+            foreach (var e in events) if (string.IsNullOrEmpty(e.areaId) || e.areaId == area.id) demand *= 1 + e.demandRise;
             float frequency = Mathf.Clamp01(perHour / area.idealBusesPerHour);
 
             float wanted = perHour <= 0 ? 0 : demand * rule.busShare * (.35f + .65f * frequency) * FareAppeal(city.busFare, state.busFareYen);
@@ -73,10 +77,12 @@ namespace ChitoseGame
             };
         }
 
-        static void ShareTaxis(CityDefinition city, GameState state, List<AreaResult> areas)
+        static void ShareTaxis(CityDefinition city, GameState state, List<AreaResult> areas, List<EventDefinition> events)
         {
             var rule = city.simulation;
-            float share = Mathf.Clamp01(rule.taxiShare * FareAppeal(city.taxiFare, state.taxiFareYen));
+            float share = rule.taxiShare * FareAppeal(city.taxiFare, state.taxiFareYen);
+            foreach (var e in events) share *= 1 + e.taxiRise;
+            share = Mathf.Clamp01(share);
             float wanted = areas.Sum(a => (a.demand - a.busRiders) * share);
             float capacity = state.taxi.Operable(city.driversPerVehicle) * rule.taxiTripsPerDay;
             float served = wanted <= 0 ? 0 : Mathf.Min(1, capacity / wanted);
@@ -129,7 +135,7 @@ namespace ChitoseGame
             // 今の赤字（黒字）が続いたとき、年末に残るお金。0円ちょうどで合格点になる。
             long end = state.fundsYen + r.incomeYen - r.expenseYen;
             r.projectedFundsYen = end + (r.incomeYen - r.expenseYen) * (city.turnCount - state.turn);
-            float pass = city.simulation.passScore, ratio = (float)r.projectedFundsYen / Mathf.Max(1, city.initialFundsYen);
+            float pass = city.simulation.passScore, ratio = (float)r.projectedFundsYen / Mathf.Max(1, city.Stage(state.stageId).initialFundsYen);
             r.finance = Mathf.Clamp(ratio >= 0 ? pass + (100 - pass) * ratio : pass * (1 + ratio), 0, 100);
         }
 

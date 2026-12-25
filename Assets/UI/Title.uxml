@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <Style src="Style.uss" />
+  <Style src="Frame.uss" />
   <ui:VisualElement name="root" class="root title">
 
     <!-- タイトル画面：題名・サブタイトル・路線とバスのイラスト・「はじめる」だけ -->
@@ -36,12 +37,16 @@
     <ui:VisualElement name="stage-screen" class="stage-screen hidden">
       <ui:Button name="back" text="← タイトルへ" class="button button--ghost stage-screen__back" />
       <ui:Label text="ステージを選ぼう" class="stage-screen__name" />
-      <ui:Label text="ヒントの多さが違うよ。どれも1年間・12か月進めるよ" class="stage-screen__lead" />
+      <ui:Label text="決められることと、ヒントの有無が違うよ。どれも1年間・12か月進めるよ" class="stage-screen__lead" />
       <ui:VisualElement name="stages" class="row title__stages" />
       <ui:Button name="resume" class="button button--main title__resume" />
       <ui:Label name="message" class="title__message" />
       <ui:Label text="地図データ © OpenStreetMap contributors (ODbL)" class="title__foot" />
     </ui:VisualElement>
+
+    <!-- 遊び方（両方の画面の右上に出る）と、画面の比率を保つ黒い帯 -->
+    <ui:Button name="help" text="？" class="help-button help-button--corner" />
+    <ui:VisualElement picking-mode="Ignore" class="bars" />
 
   </ui:VisualElement>
 </ui:UXML>

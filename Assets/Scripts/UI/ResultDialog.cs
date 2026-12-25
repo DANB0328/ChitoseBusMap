@@ -33,6 +33,7 @@ namespace ChitoseGame.UI
         public void ShowMonth(int month, TurnResult r, TurnResult before, bool last, Action closed)
         {
             Open(month + "月の結果");
+            foreach (var e in city.EventsStarting(r.turn)) UiParts.Text(body, "できごと「" + e.displayName + "」　" + e.effect, "bold", "wrap").style.marginBottom = 12;
             var scores = UiParts.Box(body, "row");
             var old = before == null ? null : Items(before);
             var items = Items(r);

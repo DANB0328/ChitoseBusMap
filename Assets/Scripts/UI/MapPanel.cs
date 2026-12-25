@@ -15,6 +15,7 @@ namespace ChitoseGame.UI
         readonly Dictionary<string, VisualElement> areaPins = new Dictionary<string, VisualElement>();
         readonly List<(VisualElement element, Vector2 world)> placed = new List<(VisualElement, Vector2)>();
         int dragPointer = -1;
+        Rect fittedMap, fittedAll;
         bool ready;
 
         public MapPanel(VisualElement root, MapView view, CityDefinition city)
@@ -65,6 +66,8 @@ namespace ChitoseGame.UI
             var all = map.panel.visualTree.worldBound;
             var r = map.worldBound;
             if (all.width <= 0 || r.width <= 0 || r.height <= 0) return;
+            fittedMap = r;
+            fittedAll = all;
             Camera.rect = new Rect(r.x / all.width, 1 - r.yMax / all.height, r.width / all.width, r.height / all.height);
             if (!ready) { ready = true; Overview(); }
             view.ClampCamera();
@@ -113,6 +116,8 @@ namespace ChitoseGame.UI
         public void Update()
         {
             if (!ready) return;
+            // 端末の画面の比率が変わると、地図の大きさは同じでも位置だけがずれる。
+            if (map.worldBound != fittedMap || map.panel.visualTree.worldBound != fittedAll) FitCamera();
             foreach (var p in placed)
             {
                 var at = ToPanel(p.world);

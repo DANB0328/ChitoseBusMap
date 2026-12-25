@@ -6,7 +6,6 @@ using UnityEngine;
 namespace ChitoseGame
 {
     public enum FacilityType { Airport, Station, Hotel, Hospital, Shop, Factory, Base, Park }
-    public enum AssistLevel { Full, Partial, None }
 
     /// <summary>
     /// ゲーム中に変わらない設定。どのステージもここの初期値から始まる。
@@ -35,7 +34,6 @@ namespace ChitoseGame
         [Header("お金（仮の値）")]
         public int initialBusWagePerHour = 1500;
         public int initialTaxiWagePerHour = 1500;
-        public long initialFundsYen = 100000000;
 
         [Header("時給（仮の値）")]
         [Tooltip("オフにすると、プレイヤーは時給を変えられない")] public bool playerCanChangeWage = true;
@@ -49,12 +47,21 @@ namespace ChitoseGame
         [Tooltip("電車の本数は固定。プレイヤーは変えられない")]
         public List<StationDefinition> stations = new List<StationDefinition>();
         public List<FacilityDefinition> facilities = new List<FacilityDefinition>();
-        [Tooltip("ステージの違いは、おすすめ表示の量だけ")]
+        [Tooltip("操作できるもの、最初のお金、おすすめの有無がステージごとに違う")]
         public List<StageDefinition> stages = new List<StageDefinition>();
+        [Tooltip("決まった月に起きること（効果の大きさは仮の値）")]
+        public List<EventDefinition> events = new List<EventDefinition>();
 
         public int ServiceHours => serviceEndHour - serviceStartHour;
         public bool IsWage(int yen) => yen >= minWagePerHour && yen <= maxWagePerHour;
         public AreaDefinition Area(string id) => areas.Find(a => a.id == id);
+        public StageDefinition Stage(string id) => stages.Find(s => s.id == id);
+        public int MonthOf(int turn) => (firstMonth - 1 + turn - 1) % 12 + 1;
+
+        /// <summary>そのターンに始まるできごと。</summary>
+        public List<EventDefinition> EventsStarting(int turn) => turn > turnCount ? new List<EventDefinition>() : events.FindAll(e => e.months.Contains(MonthOf(turn)));
+        /// <summary>そのターンに効いているできごと。前から続いているものも入る。</summary>
+        public List<EventDefinition> EventsAt(int turn) => events.FindAll(e => e.lasting ? Enumerable.Range(1, turn).Any(t => e.months.Contains(MonthOf(t))) : e.months.Contains(MonthOf(turn)));
 
         /// <summary>設定の間違いを一覧で返す。空なら問題なし。</summary>
         public List<string> Validate()
@@ -91,7 +98,19 @@ namespace ChitoseGame
                 Require(s.minArrivals >= 0 && s.maxArrivals >= s.minArrivals, s.id + "：降りる人数が正しくありません");
             }
             Require(stations.TrueForAll(s => s.waitingTaxis >= 0) && stations.Sum(s => s.waitingTaxis) <= taxiCount, "駅で待つタクシーの合計が、タクシーの台数を超えています");
-            foreach (var s in stages) RequireId(s.id);
+            foreach (var s in stages)
+            {
+                RequireId(s.id);
+                Require(s.initialFundsYen > 0, s.displayName + "：最初のお金は1円以上にしてください");
+                Require(!s.busOnly || busFare.Contains(s.busFareYen) && taxiFare.Contains(s.taxiFareYen) && IsWage(s.wagePerHour), s.displayName + "：固定する運賃か時給が範囲の外です");
+            }
+            foreach (var e in events)
+            {
+                RequireId(e.id);
+                Require(e.months.Length > 0 && e.months.All(m => m >= 1 && m <= 12), e.displayName + "：月は1〜12にしてください");
+                Require(string.IsNullOrEmpty(e.areaId) || Area(e.areaId) != null, e.displayName + "：エリアがありません");
+                Require(e.busCut >= 0 && e.busCut < 1 && e.trainCut >= 0 && e.trainCut < 1 && e.demandRise > -1 && e.taxiRise > -1, e.displayName + "：効果の大きさが正しくありません");
+            }
             return errors;
         }
     }
@@ -146,6 +165,24 @@ namespace ChitoseGame
     public sealed class StageDefinition
     {
         public string id, displayName;
-        public AssistLevel assist;
+        public long initialFundsYen = 100000000;
+        [Tooltip("オンにすると、おすすめと、点数・収支の予想を出す")] public bool hints;
+        [Tooltip("オンにすると、変えられるのはバスの本数だけ。運賃と時給は下の値に固定する")] public bool busOnly;
+        public int busFareYen, taxiFareYen, wagePerHour;
+    }
+
+    [Serializable]
+    public sealed class EventDefinition
+    {
+        public string id, displayName;
+        [Tooltip("画面に出す説明")] public string effect;
+        [Tooltip("起きる月")] public int[] months = new int[0];
+        [Tooltip("オンにすると、起きた月からあともずっと続く")] public bool lasting;
+        [Tooltip("利用者が増えるエリア。空なら全エリア")] public string areaId;
+        [Tooltip("移動したい人が増える割合")] public float demandRise;
+        [Tooltip("遅れや運休で、走れなくなるバスの割合")] public float busCut;
+        [Tooltip("運休する電車の割合")] public float trainCut;
+        [Tooltip("電車の遅れ（分）。地図の表示だけに使う")] public int trainDelayMinutes;
+        [Tooltip("タクシーに乗りたい人が増える割合")] public float taxiRise;
     }
 }

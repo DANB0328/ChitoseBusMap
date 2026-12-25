@@ -7,7 +7,7 @@ namespace ChitoseGame
     [Serializable]
     public sealed class GameState
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
         public int version = CurrentVersion;
         public string stageId;
         [UnityEngine.Tooltip("1から始まる")] public int turn = 1;

@@ -15,17 +15,17 @@ namespace ChitoseGame
             if (game.BusesFree < 0) tips.Add("運転手が足りず、予定どおりに走れません。どこかの本数を減らしましょう。");
 
             var worst = forecast.areas.OrderBy(a => a.satisfaction).First();
-            if (worst.satisfaction < pass) tips.Add(city.Area(worst.areaId).displayName + "が不便です。" + Reason(worst));
+            if (worst.satisfaction < pass) tips.Add(city.Area(worst.areaId).displayName + "が不便です。" + Reason(worst, game.Stage.busOnly));
 
             foreach (var (name, fleet) in new[] { ("バス", game.State.bus), ("タクシー", game.State.taxi) })
                 if (fleet.wagePerHour < city.simulation.marketWage) tips.Add(name + "の時給が低く、運転手が辞めていきそうです。");
 
-            if (forecast.projectedFundsYen < 0) tips.Add("このままだと年末にお金が足りません。運賃や時給を見直しましょう。");
+            if (forecast.projectedFundsYen < 0) tips.Add("このままだと年末にお金が足りません。" + (game.Stage.busOnly ? "本数が多すぎるエリアを減らしましょう。" : "運賃や時給を見直しましょう。"));
             if (tips.Count == 0) tips.Add("よいバランスです。このまま進めてみましょう。");
             return tips;
         }
 
-        static string Reason(AreaResult a)
+        static string Reason(AreaResult a, bool busOnly)
         {
             var parts = new[]
             {
@@ -34,7 +34,7 @@ namespace ChitoseGame
                 (a.crowdScore, "バスが混んでいるので、本数を増やしましょう。"),
                 (a.fareScore, "運賃を下げると喜ばれます。")
             };
-            return parts.OrderBy(p => p.Item1).First().Item2;
+            return parts.Take(busOnly ? 3 : 4).OrderBy(p => p.Item1).First().Item2;
         }
     }
 }

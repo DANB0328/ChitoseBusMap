@@ -19,17 +19,18 @@ namespace ChitoseGame
         {
             var errors = city.Validate();
             if (errors.Count > 0) throw new InvalidOperationException(string.Join("\n", errors));
-            if (!city.stages.Exists(s => s.id == stageId)) throw new ArgumentException("ステージがありません：" + stageId);
+            var stage = city.Stage(stageId);
+            if (stage == null) throw new ArgumentException("ステージがありません：" + stageId);
 
             return new CityGame(city, new GameState
             {
                 stageId = stageId,
                 seed = seed,
-                fundsYen = city.initialFundsYen,
-                busFareYen = city.busFare.initialYen,
-                taxiFareYen = city.taxiFare.initialYen,
-                bus = new Fleet { vehicles = city.initialBusCount, drivers = city.initialBusCount * city.driversPerVehicle, wagePerHour = city.initialBusWagePerHour },
-                taxi = new Fleet { vehicles = city.taxiCount, drivers = city.taxiCount * city.driversPerVehicle, wagePerHour = city.initialTaxiWagePerHour },
+                fundsYen = stage.initialFundsYen,
+                busFareYen = stage.busOnly ? stage.busFareYen : city.busFare.initialYen,
+                taxiFareYen = stage.busOnly ? stage.taxiFareYen : city.taxiFare.initialYen,
+                bus = new Fleet { vehicles = city.initialBusCount, drivers = city.initialBusCount * city.driversPerVehicle, wagePerHour = stage.busOnly ? stage.wagePerHour : city.initialBusWagePerHour },
+                taxi = new Fleet { vehicles = city.taxiCount, drivers = city.taxiCount * city.driversPerVehicle, wagePerHour = stage.busOnly ? stage.wagePerHour : city.initialTaxiWagePerHour },
                 areas = city.areas.Select(a => new AreaService { areaId = a.id, busesPerHour = a.initialBusesPerHour }).ToList()
             });
         }
@@ -44,8 +45,8 @@ namespace ChitoseGame
             return true;
         }
 
-        public AssistLevel Assist => City.stages.Find(s => s.id == State.stageId).assist;
-        public int Month => (City.firstMonth - 1 + State.turn - 1) % 12 + 1;
+        public StageDefinition Stage => City.Stage(State.stageId);
+        public int Month => City.MonthOf(State.turn);
         public int BusesPerHour(string areaId) => State.areas.Find(a => a.areaId == areaId).busesPerHour;
         public int BusesInUse => State.areas.Sum(a => City.Area(a.areaId).BusesNeeded(a.busesPerHour));
         public int BusesFree => State.bus.Operable(City.driversPerVehicle) - BusesInUse;
@@ -67,14 +68,14 @@ namespace ChitoseGame
 
         public bool SetBusFare(int yen, out string error)
         {
-            if (!CanEdit(out error) || !CheckFare(City.busFare, yen, out error)) return false;
+            if (!CanEditMoney(out error) || !CheckFare(City.busFare, yen, out error)) return false;
             State.busFareYen = yen;
             return true;
         }
 
         public bool SetTaxiFare(int yen, out string error)
         {
-            if (!CanEdit(out error) || !CheckFare(City.taxiFare, yen, out error)) return false;
+            if (!CanEditMoney(out error) || !CheckFare(City.taxiFare, yen, out error)) return false;
             State.taxiFareYen = yen;
             return true;
         }
@@ -84,7 +85,7 @@ namespace ChitoseGame
 
         bool SetWage(Fleet fleet, int yen, out string error)
         {
-            if (!CanEdit(out error)) return false;
+            if (!CanEditMoney(out error)) return false;
             if (!City.playerCanChangeWage) { error = "時給は変えられません"; return false; }
             if (!City.IsWage(yen)) { error = "時給は" + City.minWagePerHour + "〜" + City.maxWagePerHour + "円です"; return false; }
             fleet.wagePerHour = yen;
@@ -125,6 +126,13 @@ namespace ChitoseGame
         }
 
         bool CanEdit(out string error) { error = State.finished ? "ゲームは終わっています" : null; return error == null; }
+
+        bool CanEditMoney(out string error)
+        {
+            if (!CanEdit(out error)) return false;
+            if (Stage.busOnly) error = Stage.displayName + "では、運賃と時給は変えられません";
+            return error == null;
+        }
 
         static bool CheckFare(FareSetting fare, int yen, out string error)
         {

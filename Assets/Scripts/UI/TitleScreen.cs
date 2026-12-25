@@ -23,6 +23,8 @@ namespace ChitoseGame.UI
             var titleScreen = root.Q("title-screen");
             var stageScreen = root.Q("stage-screen");
 
+            new HelpDialog(root, city);
+
             // タイトルの「はじめる」→ ステージ選択へ
             root.Q<Button>("start").clicked += () =>
             {
@@ -38,23 +40,24 @@ namespace ChitoseGame.UI
             };
 
             var stages = root.Q("stages");
+            int difficulty = 0;
             foreach (var stage in city.stages)
             {
+                difficulty++;
                 var card = UiParts.Box(stages, "stage");
-                UiParts.Text(card, Level(stage.assist), "stage__level");
+                UiParts.Text(card, Level(stage), "stage__level");
                 UiParts.Text(card, stage.displayName, "stage__name");
 
                 var hintRow = UiParts.Box(card, "stage__hint-row");
-                UiParts.Text(hintRow, Hint(stage.assist), "stage__hint");
+                UiParts.Text(hintRow, "むずかしさ", "stage__hint");
                 var dots = UiParts.Box(hintRow, "stage__dots");
-                int on = stage.assist == AssistLevel.Full ? 3 : stage.assist == AssistLevel.Partial ? 2 : 1;
                 for (int i = 0; i < 3; i++)
                 {
                     var dot = UiParts.Box(dots, "stage__dot");
-                    if (i < on) dot.AddToClassList("stage__dot--on");
+                    if (i < difficulty) dot.AddToClassList("stage__dot--on");
                 }
 
-                UiParts.Text(card, Description(stage.assist), "stage__text");
+                UiParts.Text(card, Description(stage), "stage__text");
                 var id = stage.id;
                 UiParts.Button(card, "このステージではじめる", () =>
                 {
@@ -93,22 +96,12 @@ namespace ChitoseGame.UI
             message.text = "新しく始めると、前の記録は上書きされます";
         }
 
-        static string Level(AssistLevel assist) =>
-            assist == AssistLevel.Full ? "まずはここから" :
-            assist == AssistLevel.Partial ? "慣れてきた人向け" : "腕だめし";
+        static string Level(StageDefinition stage) =>
+            stage.busOnly ? "まずはここから" :
+            stage.hints ? "慣れてきた人向け" : "腕だめし";
 
-        static string Hint(AssistLevel assist) =>
-            assist == AssistLevel.Full ? "ヒント多め" :
-            assist == AssistLevel.Partial ? "ヒント少なめ" : "ヒントなし";
-
-        static string Description(AssistLevel assist)
-        {
-            switch (assist)
-            {
-                case AssistLevel.Full: return "おすすめと点数の予想を見ながら進められる";
-                case AssistLevel.Partial: return "おすすめは1つだけ。点数の予想は出ない";
-                default: return "おすすめも予想もなし。結果を見て自分で考える";
-            }
-        }
+        static string Description(StageDefinition stage) =>
+            stage.busOnly ? "決めるのはバスの本数だけ。おすすめと点数の予想が出る" :
+            stage.hints ? "本数・運賃・時給を決める。おすすめと点数の予想が出る" : "すべて自分で決める。おすすめも予想も出ない";
     }
 }

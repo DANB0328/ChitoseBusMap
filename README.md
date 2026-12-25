@@ -11,7 +11,7 @@ Unity 6.3 LTS（6000.3.28f1）。`Assets/Scenes/Title.unity` を開いて再生�
 | `Assets/Scenes/` | シーン（`Title`＝タイトル、`Game`＝ゲーム本体、`Depot`・`ChitoseMap`＝前のデモ） |
 | `Assets/Scripts/Game/` | **ゲーム本体の計算とデータ**（1か月の計算は `MonthSimulator`、最後の評価は `Evaluation`）。画面は `CityGame` を通して値を変える |
 | `Assets/Scripts/UI/` | ゲーム本体の画面の動き（タイトル、操作、結果、地図の移動） |
-| `Assets/UI/` | 画面の配置（`.uxml`）と色・文字の大きさ（`Style.uss`） |
+| `Assets/UI/` | 画面の配置（`.uxml`）と色・文字の大きさ（`Style.uss` 共通とタイトル、`Game.uss` ゲーム画面、`Frame.uss` 画面の比率と「？」） |
 | `Assets/Scripts/Map/` | 地図、道路、路線の編集 |
 | `Assets/Scripts/Depot/` | 営業所、会社データ、シーンの切り替え |
 | `Assets/Scripts/Bus/` | バスの走行、運行画面、給油と駐車枠 |
@@ -45,6 +45,22 @@ python Tools/summarize_timetable.py <電車.csv> <バス.xlsx>
 - バスは元PDFと未照合、電車はゲーム用に架空化したダイヤです。発表では「実際の時刻」と書かないでください。
 
 公平性は「一番不便なエリアの満足度」で計算します（2026-12-25に決定）。変えるときは `MonthSimulator.cs` の `Scores` を直します。
+
+## ステージとできごと
+
+どちらも `ChitoseCity.asset` の `Stages` と `Events` で変えます（効果の大きさは仮の値）。
+
+| ステージ | 変えられるもの | おすすめ・予想 | 最初のお金 |
+|---|---|---|---|
+| 1 | バスの本数だけ（バス280円、タクシー640円、時給1,600円で固定） | 出る | 2億円 |
+| 2 | すべて | 出る | 1億5,000万円 |
+| 3 | すべて | 出ない | 1億円 |
+
+できごとは、1月と2月・12月の大雪、3月の転勤、4月からの工場の稼働です。
+
+## 画面の比率
+
+どの端末でも16:9（3840×2160と同じ比率）で表示し、余った所は黒い帯にします。画面は 1600×900 の目盛りで作ります。早送りの長さと速さは、GameシーンのGameScreenの `Run Seconds` と `Run Speed` で変えます。
 
 ## 地図の上の動き
 

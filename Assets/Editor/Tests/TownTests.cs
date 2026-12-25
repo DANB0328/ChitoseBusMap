@@ -125,6 +125,11 @@ namespace ChitoseGame.Editor
                 Check(share.Sum() == n && Enumerable.Range(0, stands.Length).All(s => Mathf.Abs(share[s] - stands[s] * n / (float)city.taxiCount) < 1), "同じ割合で減らす");
             }
 
+            // 大雪の月は、電車の本数が減る。
+            var snow = JsonUtility.FromJson<GameState>(before);
+            int Trains(int turn) { snow.turn = turn; var t = new TownTraffic(city, paths, 7); int sum = 0; for (int i = 0; i < 900; i++) { t.Advance(snow, result, 1); sum += t.trains.Count; } return sum; }
+            Check(Trains(2) < Trains(5) * .85f, "大雪の月は電車が一部運休する");
+
             // 本数が多いほど、停留所で待つ人が減る。
             float few = Waiting(game.State), many = Waiting(plan);
             Check(few > many && many > 0, "本数を増やすと待つ人が減る（" + few + "→" + many + "）");

@@ -30,7 +30,7 @@ namespace ChitoseGame.Editor
             Debug.Log("CHITOSE_CITY_DATA_OK " + passed + "項目");
         }
 
-        static CityGame New(CityDefinition city) => CityGame.StartNew(city, city.stages[0].id);
+        static CityGame New(CityDefinition city) => CityGame.StartNew(city, city.stages[1].id); // すべて操作できるステージ
 
         static void Definition(CityDefinition city)
         {
@@ -70,11 +70,15 @@ namespace ChitoseGame.Editor
 
         static void Stages(CityDefinition city)
         {
-            var states = city.stages.Select(s => CityGame.StartNew(city, s.id)).ToList();
-            foreach (var g in states) g.State.stageId = "";
-            Check(states.Select(g => JsonUtility.ToJson(g.State)).Distinct().Count() == 1, "どのステージも最初の状態は同じ");
-            var assist = city.stages.Select(s => (int)s.assist).ToList();
-            Check(assist.SequenceEqual(assist.OrderBy(a => a)) && assist.First() < assist.Last(), "進むほどおすすめが減る");
+            Check(city.stages.Select(s => s.busOnly).SequenceEqual(new[] { true, false, false }), "ステージ1だけがバスのみの操作");
+            Check(city.stages.Select(s => s.hints).SequenceEqual(new[] { true, true, false }), "ステージ3だけ、おすすめと予想が出ない");
+            foreach (var s in city.stages) Check(CityGame.StartNew(city, s.id).State.fundsYen == s.initialFundsYen, s.displayName + "の最初のお金");
+
+            var g = CityGame.StartNew(city, city.stages[0].id);
+            string before = JsonUtility.ToJson(g.State);
+            Check(!g.SetBusFare(200, out var error) && error.Contains("変えられません") && !g.SetTaxiFare(600, out _) && !g.SetBusWage(1700, out _) && !g.SetTaxiWage(1700, out _), "ステージ1では運賃と時給を変えられない");
+            Check(JsonUtility.ToJson(g.State) == before && g.State.busFareYen == city.stages[0].busFareYen && g.State.bus.wagePerHour == city.stages[0].wagePerHour, "ステージ1の運賃と時給は固定");
+            Check(g.SetBusesPerHour(city.areas[0].id, 3, out _), "ステージ1でもバスの本数は変えられる");
         }
 
         static void Buses(CityDefinition city)

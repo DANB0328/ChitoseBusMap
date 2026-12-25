@@ -27,7 +27,7 @@ namespace ChitoseGame.Editor
             {
                 Area("area-center", "市街地", 42.8265, 141.6510, 42, 2, 8, 2200, 5, 0),
                 Area("area-northwest", "北西部（長都・北信濃）", 42.8450, 141.6330, 50, 1, 6, 1100, 3, 0),
-                Area("area-airport", "空港・美々", 42.7920, 141.6850, 65, 1, 6, 750, 3, .03f),
+                Area("area-airport", "空港・美々", 42.7920, 141.6850, 65, 1, 6, 750, 3, 0),
                 Area("area-east", "東部・郊外（東千歳）", 42.8600, 141.7200, 35, 1, 3, 150, 2, 0),
             };
             city.facilities = new List<FacilityDefinition>
@@ -57,9 +57,17 @@ namespace ChitoseGame.Editor
             };
             city.stages = new List<StageDefinition>
             {
-                new StageDefinition { id = "stage-1", displayName = "ステージ1", assist = AssistLevel.Full },
-                new StageDefinition { id = "stage-2", displayName = "ステージ2", assist = AssistLevel.Partial },
-                new StageDefinition { id = "stage-3", displayName = "ステージ3", assist = AssistLevel.None },
+                new StageDefinition { id = "stage-1", displayName = "ステージ1", initialFundsYen = 200000000, hints = true, busOnly = true, busFareYen = 280, taxiFareYen = 640, wagePerHour = 1600 },
+                new StageDefinition { id = "stage-2", displayName = "ステージ2", initialFundsYen = 150000000, hints = true },
+                new StageDefinition { id = "stage-3", displayName = "ステージ3", initialFundsYen = 100000000 },
+            };
+            // 効果の大きさは仮の値
+            city.events = new List<EventDefinition>
+            {
+                new EventDefinition { id = "snow-january", displayName = "大雪", effect = "バスが遅れ、走れる本数が1割減る", months = new[] { 1 }, busCut = 0.1f },
+                new EventDefinition { id = "snow", displayName = "大雪", effect = "バスが2割減り、電車も一部運休。タクシーの利用が増える", months = new[] { 2, 12 }, busCut = 0.2f, trainCut = 0.3f, taxiRise = 0.3f, trainDelayMinutes = 5 },
+                new EventDefinition { id = "transfer", displayName = "転勤の季節", effect = "引っ越しや出張で、全エリアの利用者が2割増える", months = new[] { 3 }, demandRise = 0.2f },
+                new EventDefinition { id = "factory", displayName = "工場の稼働", effect = "空港・美々の利用者が3割増える。来月からも続く", months = new[] { 4 }, lasting = true, areaId = "area-airport", demandRise = 0.3f },
             };
 
             var errors = city.Validate();

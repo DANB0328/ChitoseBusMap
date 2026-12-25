@@ -15,6 +15,8 @@ namespace ChitoseGame.UI
         public MapView mapView;
         public TownIcons icons;
         public int fareStep = 20, wageStep = 50;
+        [Tooltip("1か月の早送りにかける秒数")] public float runSeconds = 12;
+        [Tooltip("早送り中の町の速さ。上げすぎると目が回るので、数倍までにする")] public float runSpeed = 4;
 
         CityGame game;
         VisualElement root;
@@ -23,6 +25,8 @@ namespace ChitoseGame.UI
         TurnResult plan;
         readonly Dictionary<string, (int bus, int waiting)> shownLevels = new Dictionary<string, (int, int)>();
         ResultDialog dialog;
+        HelpDialog help;
+        float running = -1; // 早送りを始めてからの秒数。止まっているときは負
         Action refreshRows;
 
         void Start()
@@ -34,9 +38,16 @@ namespace ChitoseGame.UI
             map = new MapPanel(root, mapView, city);
             town = new TownLayer(root, city, icons, game.State.seed);
             Legend();
+            help = new HelpDialog(root, city);
             dialog = new ResultDialog(root, city);
 
             root.Q<Button>("next").clicked += NextMonth;
+            Toggle("panel-tab", root.Q("panel"), open => open ? "▶" : "◀", true);
+            Toggle("legend-toggle", root.Q("legend-body"), open => (open ? "▼" : "▶") + " マークの見方", false);
+            Fold("areas", "1. バスの本数（1時間）", () => "", true);
+            string locked = game.Stage.busOnly ? "（固定）" : "";
+            Fold("fares", "2. 運賃" + locked, () => "バス" + game.State.busFareYen + "円・タクシー" + game.State.taxiFareYen + "円", false);
+            Fold("wages", "3. 時給" + locked, () => "バス" + game.State.bus.wagePerHour + "円・タクシー" + game.State.taxi.wagePerHour + "円", false);
             root.Q<Button>("quit").clicked += Quit;
             BuildRows();
             Refresh();
@@ -47,7 +58,8 @@ namespace ChitoseGame.UI
         {
             if (map == null || !map.Ready) return;
             map.Update();
-            town.Update(game.State, plan, Time.deltaTime, map.ZoomSize, map.ToPanel);
+            town.Update(game.State, plan, Time.deltaTime * (running >= 0 ? runSpeed : 1), map.ZoomSize, map.ToPanel);
+            Run();
             foreach (var a in city.areas)
             {
                 var now = (town.BusLevel(a.id), town.WaitingLevel(a.id));
@@ -57,10 +69,36 @@ namespace ChitoseGame.UI
             }
         }
 
+        /// <summary>ボタンを押すたびに、中身を出したり隠したりする。</summary>
+        void Toggle(string button, VisualElement content, Func<bool, string> text, bool open)
+        {
+            var b = root.Q<Button>(button);
+            void Set(bool on) { open = on; content.EnableInClassList("hidden", !on); b.text = text(on); }
+            b.clicked += () => Set(!open);
+            Set(open);
+        }
+
+        /// <summary>操作パネルの見出し。閉じている間は、今の値を見出しの右に出す。</summary>
+        void Fold(string section, string title, Func<string> now, bool open)
+        {
+            var header = root.Q<Button>(section + "-fold");
+            var mark = UiParts.Text(header, "", "fold__mark");
+            UiParts.Text(header, title, "card__title", "grow");
+            var value = UiParts.Text(header, "", "fold__now");
+            void Show()
+            {
+                root.Q(section).EnableInClassList("hidden", !open);
+                mark.text = open ? "▼" : "▶";
+                value.text = open ? "" : now();
+            }
+            header.clicked += () => { open = !open; Show(); };
+            refreshRows += Show;
+        }
+
         /// <summary>左下の説明。アイコンが入ると、丸の代わりにアイコンが出る。</summary>
         void Legend()
         {
-            var box = root.Q("legend");
+            var box = root.Q("legend-body");
             var row = UiParts.Box(box, "legend__row");
             void Item(string style, Texture2D icon, float width, string text)
             {
@@ -95,11 +133,12 @@ namespace ChitoseGame.UI
                 row.RegisterCallback<PointerLeaveEvent>(_ => map.Focus(area.id, false));
             }
             var fares = root.Q("fares");
-            Stepper(fares, "bus-fare", "バス", fareStep, () => game.State.busFareYen, v => game.SetBusFare(v, out var e) ? null : e, v => v + "円", _ => "1回の運賃", city.busFare.minYen, city.busFare.maxYen);
-            Stepper(fares, "taxi-fare", "タクシー", fareStep, () => game.State.taxiFareYen, v => game.SetTaxiFare(v, out var e) ? null : e, v => v + "円", _ => "初乗り運賃", city.taxiFare.minYen, city.taxiFare.maxYen);
+            Stepper(fares, "bus-fare", "バス", fareStep, () => game.State.busFareYen, v => game.SetBusFare(v, out var e) ? null : e, v => v + "円", _ => "1回の運賃", city.busFare.minYen, city.busFare.maxYen, !game.Stage.busOnly);
+            Stepper(fares, "taxi-fare", "タクシー", fareStep, () => game.State.taxiFareYen, v => game.SetTaxiFare(v, out var e) ? null : e, v => v + "円", _ => "初乗り運賃", city.taxiFare.minYen, city.taxiFare.maxYen, !game.Stage.busOnly);
             var wages = root.Q("wages");
-            Stepper(wages, "bus-wage", "バス", wageStep, () => game.State.bus.wagePerHour, v => game.SetBusWage(v, out var e) ? null : e, v => v.ToString("#,0") + "円", _ => Drivers(game.State.bus), city.minWagePerHour, city.maxWagePerHour, city.playerCanChangeWage);
-            Stepper(wages, "taxi-wage", "タクシー", wageStep, () => game.State.taxi.wagePerHour, v => game.SetTaxiWage(v, out var e) ? null : e, v => v.ToString("#,0") + "円", _ => Drivers(game.State.taxi), city.minWagePerHour, city.maxWagePerHour, city.playerCanChangeWage);
+            bool wagesOpen = city.playerCanChangeWage && !game.Stage.busOnly;
+            Stepper(wages, "bus-wage", "バス", wageStep, () => game.State.bus.wagePerHour, v => game.SetBusWage(v, out var e) ? null : e, v => v.ToString("#,0") + "円", _ => Drivers(game.State.bus), city.minWagePerHour, city.maxWagePerHour, wagesOpen);
+            Stepper(wages, "taxi-wage", "タクシー", wageStep, () => game.State.taxi.wagePerHour, v => game.SetTaxiWage(v, out var e) ? null : e, v => v.ToString("#,0") + "円", _ => Drivers(game.State.taxi), city.minWagePerHour, city.maxWagePerHour, wagesOpen);
         }
 
         string AreaHint(AreaDefinition area, int perHour) =>
@@ -146,14 +185,18 @@ namespace ChitoseGame.UI
             var forecast = state.finished ? state.history.Last() : game.Forecast();
             plan = forecast;
 
-            root.Q<Label>("stage").text = city.stages.Find(s => s.id == state.stageId).displayName;
+            root.Q<Label>("stage").text = game.Stage.displayName;
             root.Q<Label>("month").text = game.Month + "月の計画";
             root.Q<Label>("turn").text = state.turn + "／" + city.turnCount + "か月目";
             var dots = root.Q("dots");
             dots.Clear();
             for (int i = 1; i <= city.turnCount; i++) UiParts.Box(dots, "dot", i < state.turn ? "dot--done" : i == state.turn ? "dot--now" : "dot--later");
             root.Q<Label>("funds").text = UiParts.Yen(state.fundsYen);
-            root.Q<Label>("balance").text = game.Assist != AssistLevel.Full || state.finished ? "－" : UiParts.SignedYen(forecast.incomeYen - forecast.expenseYen);
+            root.Q<Label>("balance").text = !game.Stage.hints || state.finished ? "" : UiParts.SignedYen(forecast.incomeYen - forecast.expenseYen);
+
+            root.Q("balance-title").EnableInClassList("hidden", !game.Stage.hints || state.finished);
+            root.Q<Label>("news-now").text = state.finished ? "" : News("今月", state.turn);
+            root.Q<Label>("news-next").text = state.finished ? "" : News("来月", state.turn + 1);
 
             int free = game.BusesFree;
             var badge = root.Q<Label>("buses");
@@ -174,12 +217,18 @@ namespace ChitoseGame.UI
             root.Q<Button>("next").text = state.finished ? "1年の結果を見る" : state.turn == city.turnCount ? "最後の1か月を進める" : "この計画で1か月進める";
         }
 
-        /// <summary>おすすめが多いステージ1では今月の予想、ほかでは先月の結果を出す。</summary>
+        string News(string when, int turn)
+        {
+            var events = city.EventsStarting(turn);
+            return events.Count == 0 ? "" : when + "：" + string.Join("／", events.Select(e => e.displayName + "　" + e.effect));
+        }
+
+        /// <summary>おすすめが出るステージでは今月の予想、出ないステージでは先月の結果を出す。</summary>
         void Scores(TurnResult forecast, TurnResult last)
         {
             var box = root.Q("scores");
             box.Clear();
-            var r = game.Assist == AssistLevel.Full && !game.State.finished ? forecast : last;
+            var r = game.Stage.hints && !game.State.finished ? forecast : last;
             if (r == null)
             {
                 var card = UiParts.Box(box, "score");
@@ -195,15 +244,46 @@ namespace ChitoseGame.UI
         {
             var box = root.Q("advice");
             box.Clear();
-            box.EnableInClassList("hidden", game.Assist == AssistLevel.None || game.State.finished);
+            box.EnableInClassList("hidden", !game.Stage.hints || game.State.finished);
             UiParts.Text(box, "おすすめ", "card__title");
-            foreach (var tip in Advisor.Advise(game, forecast).Take(game.Assist == AssistLevel.Full ? 2 : 1)) UiParts.Text(box, "・" + tip, "advice__text");
+            foreach (var tip in Advisor.Advise(game, forecast).Take(2)) UiParts.Text(box, "・" + tip, "advice__text");
         }
 
         void NextMonth()
         {
-            if (dialog.IsOpen) return;
+            if (dialog.IsOpen || help.IsOpen) return;
             if (game.State.finished) { ShowFinal(); return; }
+            // 早送り中のボタンはスキップになる。続けて2回押しても飛ばないように、始めの少しの間は受けない。
+            if (running >= 0) { if (running > .5f) FinishMonth(); return; }
+            running = 0;
+            SetRunning(true);
+        }
+
+        void SetRunning(bool on)
+        {
+            root.Q("run").EnableInClassList("hidden", !on);
+            root.Q("panel").SetEnabled(!on);
+            root.Q("quit").SetEnabled(!on);
+            root.Q<Label>("run-event").text = on ? string.Join("・", city.EventsStarting(game.State.turn).Select(e => e.displayName)) : "";
+            if (on) root.Q<Button>("next").text = "スキップ ▶▶";
+        }
+
+        /// <summary>早送り。日付だけを大きく進め、町は数倍の速さにとどめて、画面が目まぐるしくならないようにする。</summary>
+        void Run()
+        {
+            if (running < 0) return;
+            if (!help.IsOpen) running += Time.deltaTime;
+            float done = Mathf.Clamp01(running / runSeconds);
+            int days = city.simulation.daysPerMonth;
+            root.Q<Label>("run-date").text = game.Month + "月" + Mathf.Min(days, 1 + (int)(done * days)) + "日";
+            root.Q("run-fill").style.width = Length.Percent(done * 100);
+            if (done >= 1) FinishMonth();
+        }
+
+        void FinishMonth()
+        {
+            running = -1;
+            SetRunning(false);
             int month = game.Month;
             var before = game.State.history.LastOrDefault();
             var result = game.AdvanceMonth();

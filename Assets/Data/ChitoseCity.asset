@@ -29,7 +29,6 @@ MonoBehaviour:
     maxYen: 1000
   initialBusWagePerHour: 1500
   initialTaxiWagePerHour: 1500
-  initialFundsYen: 100000000
   playerCanChangeWage: 1
   minWagePerHour: 1200
   maxWagePerHour: 2000
@@ -85,7 +84,7 @@ MonoBehaviour:
     maxBusesPerHour: 6
     dailyTrips: 750
     idealBusesPerHour: 3
-    monthlyGrowth: 0.03
+    monthlyGrowth: 0
     note: "\u6700\u521D\u306E\u672C\u6570\u30681\u5468\u306E\u6642\u9593\u306F\u4E2D\u592E\u30D0\u30B9\u306E\u5E73\u65E5\u30C0\u30A4\u30E4\u304B\u3089\uFF081\u672C\u672A\u6E80\u306F\u5207\u308A\u4E0A\u3052\uFF09\u3002\u4E2D\u5FC3\u306E\u4F4D\u7F6E\u30FB\u4EBA\u6570\u306F\u4EEE\u306E\u5024"
   - id: area-east
     displayName: "\u6771\u90E8\u30FB\u90CA\u5916\uFF08\u6771\u5343\u6B73\uFF09"
@@ -240,10 +239,70 @@ MonoBehaviour:
   stages:
   - id: stage-1
     displayName: "\u30B9\u30C6\u30FC\u30B81"
-    assist: 0
+    initialFundsYen: 200000000
+    hints: 1
+    busOnly: 1
+    busFareYen: 280
+    taxiFareYen: 640
+    wagePerHour: 1600
   - id: stage-2
     displayName: "\u30B9\u30C6\u30FC\u30B82"
-    assist: 1
+    initialFundsYen: 150000000
+    hints: 1
+    busOnly: 0
+    busFareYen: 0
+    taxiFareYen: 0
+    wagePerHour: 0
   - id: stage-3
     displayName: "\u30B9\u30C6\u30FC\u30B83"
-    assist: 2
+    initialFundsYen: 100000000
+    hints: 0
+    busOnly: 0
+    busFareYen: 0
+    taxiFareYen: 0
+    wagePerHour: 0
+  events:
+  - id: snow-january
+    displayName: "\u5927\u96EA"
+    effect: "\u30D0\u30B9\u304C\u9045\u308C\u3001\u8D70\u308C\u308B\u672C\u6570\u304C1\u5272\u6E1B\u308B"
+    months: 01000000
+    lasting: 0
+    areaId: 
+    demandRise: 0
+    busCut: 0.1
+    trainCut: 0
+    trainDelayMinutes: 0
+    taxiRise: 0
+  - id: snow
+    displayName: "\u5927\u96EA"
+    effect: "\u30D0\u30B9\u304C2\u5272\u6E1B\u308A\u3001\u96FB\u8ECA\u3082\u4E00\u90E8\u904B\u4F11\u3002\u30BF\u30AF\u30B7\u30FC\u306E\u5229\u7528\u304C\u5897\u3048\u308B"
+    months: 020000000c000000
+    lasting: 0
+    areaId: 
+    demandRise: 0
+    busCut: 0.2
+    trainCut: 0.3
+    trainDelayMinutes: 5
+    taxiRise: 0.3
+  - id: transfer
+    displayName: "\u8EE2\u52E4\u306E\u5B63\u7BC0"
+    effect: "\u5F15\u3063\u8D8A\u3057\u3084\u51FA\u5F35\u3067\u3001\u5168\u30A8\u30EA\u30A2\u306E\u5229\u7528\u8005\u304C2\u5272\u5897\u3048\u308B"
+    months: 03000000
+    lasting: 0
+    areaId: 
+    demandRise: 0.2
+    busCut: 0
+    trainCut: 0
+    trainDelayMinutes: 0
+    taxiRise: 0
+  - id: factory
+    displayName: "\u5DE5\u5834\u306E\u7A3C\u50CD"
+    effect: "\u7A7A\u6E2F\u30FB\u7F8E\u3005\u306E\u5229\u7528\u8005\u304C3\u5272\u5897\u3048\u308B\u3002\u6765\u6708\u304B\u3089\u3082\u7D9A\u304F"
+    months: 04000000
+    lasting: 1
+    areaId: area-airport
+    demandRise: 0.3
+    busCut: 0
+    trainCut: 0
+    trainDelayMinutes: 0
+    taxiRise: 0
