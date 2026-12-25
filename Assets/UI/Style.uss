@@ -1,0 +1,118 @@
+/* 地図は淡い色なので、画面は「紺＋白」ではっきり分ける。押せるものは黄色か青緑。 */
+:root {
+    --navy: #14213D;
+    --navy-light: #243656;
+    --ink: #1B2A4A;
+    --sub: #55627A;
+    --line: #D5DBE5;
+    --paper: #FFFFFF;
+    --back: #EEF1F6;
+    --teal: #1F7F74;
+    --yellow: #F2B33D;
+    --good: #1F7F4C;
+    --bad: #C0392B;
+}
+
+.root { flex-grow: 1; color: var(--ink); font-size: 18px; -unity-font-definition: resource("NotoSansCJKjp-Regular"); }
+.row { flex-direction: row; align-items: center; }
+.grow { flex-grow: 1; }
+.right { -unity-text-align: middle-right; }
+.center { -unity-text-align: middle-center; }
+.bold { -unity-font-style: bold; }
+.sub { color: var(--sub); font-size: 15px; }
+.wrap { white-space: normal; }
+.hidden { display: none; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+Label { margin: 0; padding: 0; }
+
+/* ボタン */
+.button { margin: 0; border-width: 0; border-radius: 8px; background-color: var(--teal); color: white; -unity-font-style: bold; font-size: 18px; padding: 8px 20px; transition-duration: 0.1s; }
+.button:hover { background-color: #17655C; }
+.button:active { scale: 0.97; }
+.button:focus { border-width: 2px; border-color: var(--yellow); }
+.button--main { background-color: var(--yellow); color: var(--navy); font-size: 24px; height: 64px; }
+.button--main:hover { background-color: #FFC95C; }
+.button--ghost { background-color: var(--navy-light); font-size: 16px; }
+.button--ghost:hover { background-color: #35507E; }
+.button:disabled { opacity: 0.35; }
+
+/* 上の帯 */
+.topbar { height: 80px; background-color: var(--navy); padding: 0 24px; color: white; }
+.topbar__label { font-size: 14px; color: #B9C5DC; }
+.topbar__value { font-size: 26px; -unity-font-style: bold; }
+.topbar__block { margin-right: 44px; }
+.dot { width: 18px; height: 12px; margin-right: 4px; border-radius: 3px; background-color: #3A4D74; }
+.dot--done { background-color: #7F93BD; }
+.dot--now { background-color: var(--yellow); }
+
+/* 地図 */
+.body { flex-grow: 1; flex-direction: row; }
+.map { flex-grow: 1; overflow: hidden; }
+.pin { position: absolute; width: 190px; margin-left: 48px; margin-top: -30px; padding: 6px 10px; border-radius: 10px; background-color: var(--navy); border-width: 3px; border-color: white; align-items: center; }
+.pin__name { color: white; font-size: 16px; -unity-font-style: bold; }
+.pin__info { color: #FFE0A0; font-size: 15px; }
+.pin--bad { border-color: #FF7A6B; }
+.pin--focus { border-color: var(--yellow); scale: 1.06; }
+.station { position: absolute; width: 130px; margin-left: -65px; margin-top: -7px; align-items: center; }
+.station__dot { width: 14px; height: 14px; border-radius: 7px; background-color: white; border-width: 4px; border-color: var(--navy); }
+.station__name { margin-top: 2px; padding: 1px 6px; border-radius: 4px; font-size: 14px; background-color: rgba(255,255,255,0.92); color: var(--ink); -unity-font-style: bold; }
+.map__zoom { position: absolute; right: 16px; top: 16px; }
+.map__zoom .button { width: 48px; height: 48px; margin-bottom: 8px; padding: 0; font-size: 26px; background-color: var(--navy); }
+.map__help { position: absolute; left: 16px; top: 16px; padding: 6px 12px; border-radius: 6px; background-color: rgba(20,33,61,0.88); color: white; font-size: 15px; }
+.credit { position: absolute; right: 8px; bottom: 6px; padding: 2px 8px; font-size: 13px; color: var(--ink); background-color: rgba(255,255,255,0.9); border-radius: 4px; }
+
+/* 下の4つの評価 */
+.scores { height: 112px; flex-direction: row; background-color: var(--navy); padding: 12px 10px; }
+.score { flex-grow: 1; flex-basis: 0; margin: 0 6px; padding: 8px 14px; border-radius: 8px; background-color: white; }
+.score__value { font-size: 28px; -unity-font-style: bold; }
+.bar { height: 14px; margin-top: 4px; border-radius: 7px; background-color: #DCE2EC; }
+.bar__fill { height: 14px; border-radius: 7px; background-color: var(--good); }
+.bar__fill--bad { background-color: var(--bad); }
+.bar__line { position: absolute; width: 3px; top: -4px; height: 22px; background-color: var(--navy); }
+
+/* 右の操作パネル */
+.panel { width: 480px; background-color: var(--back); padding: 14px 16px; }
+.card { background-color: var(--paper); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; border-width: 1px; border-color: var(--line); }
+.card__title { font-size: 19px; -unity-font-style: bold; color: var(--navy); }
+.badge { padding: 3px 10px; border-radius: 12px; background-color: #DDF0EC; color: #14594F; font-size: 15px; -unity-font-style: bold; }
+.badge--empty { background-color: #FBE3B5; color: #6B4500; }
+.badge--bad { background-color: #F8D3CE; color: #8E2015; }
+.item { flex-direction: row; align-items: center; height: 50px; border-top-width: 1px; border-color: var(--line); }
+.item--short { height: 46px; }
+.item__name { flex-grow: 1; flex-shrink: 1; }
+.item__title { font-size: 17px; -unity-font-style: bold; }
+.step { width: 42px; height: 36px; margin: 0; padding: 0; border-width: 0; border-radius: 8px; font-size: 24px; -unity-font-style: bold; background-color: var(--teal); color: white; }
+.step:hover { background-color: #17655C; }
+.step:disabled { background-color: #B8C1CF; opacity: 1; }
+.step__value { width: 104px; font-size: 21px; -unity-font-style: bold; -unity-text-align: middle-center; }
+.advice { background-color: #FFF4D9; border-color: var(--yellow); }
+.advice__text { font-size: 15px; white-space: normal; margin-top: 3px; }
+.notice { font-size: 15px; -unity-font-style: bold; color: var(--bad); height: 22px; -unity-text-align: middle-center; }
+
+/* 結果の窓 */
+.overlay { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(10,18,36,0.72); align-items: center; justify-content: center; }
+.dialog { width: 1080px; background-color: white; border-radius: 14px; overflow: hidden; }
+.dialog__head { background-color: var(--navy); padding: 14px 28px; color: white; }
+.dialog__title { font-size: 28px; -unity-font-style: bold; }
+.dialog__body { padding: 20px 28px; }
+.dialog .score { border-width: 1px; border-color: var(--line); }
+.table { margin-top: 14px; }
+.table__row { flex-direction: row; align-items: center; height: 36px; border-bottom-width: 1px; border-color: var(--line); }
+.table__head { height: 30px; background-color: var(--back); }
+.table__head Label { font-size: 14px; color: var(--sub); }
+.cell { flex-grow: 1; flex-basis: 0; -unity-text-align: middle-right; padding-right: 12px; }
+.cell--name { flex-grow: 2; -unity-text-align: middle-left; padding-left: 8px; -unity-font-style: bold; }
+.verdict { font-size: 46px; -unity-font-style: bold; -unity-text-align: middle-center; margin: 4px 0 8px 0; }
+
+/* タイトル */
+.title { background-color: var(--navy); align-items: center; justify-content: center; }
+.title__name { color: white; font-size: 58px; -unity-font-style: bold; }
+.title__lead { color: #D6DEEE; font-size: 21px; margin: 8px 0 30px 0; }
+.stage { width: 340px; margin: 0 12px; padding: 22px; border-radius: 14px; background-color: white; }
+.stage__name { font-size: 28px; -unity-font-style: bold; color: var(--navy); }
+.stage__level { font-size: 16px; -unity-font-style: bold; color: var(--teal); }
+.stage__text { height: 82px; margin: 10px 0; font-size: 17px; white-space: normal; }
+.howto { width: 1068px; margin: 26px 0 22px 0; padding: 14px 24px; border-radius: 12px; background-color: var(--navy-light); }
+.howto Label { color: white; font-size: 18px; margin: 3px 0; }
+.title__foot { color: #B9C5DC; font-size: 14px; margin-top: 16px; }

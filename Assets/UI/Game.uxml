@@ -1,0 +1,69 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <Style src="Style.uss" />
+  <ui:VisualElement name="root" class="root">
+    <ui:VisualElement class="topbar row">
+      <ui:VisualElement class="topbar__block">
+        <ui:Label name="stage" class="topbar__label" />
+        <ui:Label name="month" class="topbar__value" />
+      </ui:VisualElement>
+      <ui:VisualElement class="topbar__block">
+        <ui:Label name="turn" class="topbar__label" />
+        <ui:VisualElement name="dots" class="row" style="height: 32px;" />
+      </ui:VisualElement>
+      <ui:VisualElement class="topbar__block">
+        <ui:Label text="残りのお金" class="topbar__label" />
+        <ui:Label name="funds" class="topbar__value" />
+      </ui:VisualElement>
+      <ui:VisualElement class="topbar__block">
+        <ui:Label text="今月の収支の予想" class="topbar__label" />
+        <ui:Label name="balance" class="topbar__value" />
+      </ui:VisualElement>
+      <ui:VisualElement class="grow" />
+      <ui:Button name="quit" text="保存してタイトルへ" class="button button--ghost" />
+    </ui:VisualElement>
+    <ui:VisualElement class="body">
+      <ui:VisualElement class="grow">
+        <ui:VisualElement name="map" class="map">
+          <ui:VisualElement name="pins" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;" />
+          <ui:Label text="ドラッグで移動、ホイールで拡大・縮小" picking-mode="Ignore" class="map__help" />
+          <ui:VisualElement class="map__zoom">
+            <ui:Button name="zoom-in" text="＋" class="button" />
+            <ui:Button name="zoom-out" text="－" class="button" />
+            <ui:Button name="zoom-reset" text="全体" class="button" style="font-size: 15px;" />
+          </ui:VisualElement>
+          <ui:Label name="credit" text="© OpenStreetMap contributors" class="credit" />
+        </ui:VisualElement>
+        <ui:VisualElement name="scores" class="scores" />
+      </ui:VisualElement>
+      <ui:VisualElement class="panel">
+        <ui:VisualElement class="card">
+          <ui:VisualElement class="row" style="height: 34px;">
+            <ui:Label text="1. バスの本数（1時間）" class="card__title grow" />
+            <ui:Label name="buses" class="badge" />
+          </ui:VisualElement>
+          <ui:VisualElement name="areas" />
+        </ui:VisualElement>
+        <ui:VisualElement class="card">
+          <ui:Label text="2. 運賃" class="card__title" style="height: 30px;" />
+          <ui:VisualElement name="fares" />
+        </ui:VisualElement>
+        <ui:VisualElement class="card">
+          <ui:Label text="3. 運転手の時給" class="card__title" style="height: 30px;" />
+          <ui:VisualElement name="wages" />
+        </ui:VisualElement>
+        <ui:VisualElement name="advice" class="card advice" />
+        <ui:VisualElement class="grow" />
+        <ui:Label name="notice" class="notice" />
+        <ui:Button name="next" class="button button--main" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="overlay" class="overlay hidden">
+      <ui:VisualElement class="dialog">
+        <ui:VisualElement class="dialog__head">
+          <ui:Label name="dialog-title" class="dialog__title" />
+        </ui:VisualElement>
+        <ui:VisualElement name="dialog-body" class="dialog__body" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

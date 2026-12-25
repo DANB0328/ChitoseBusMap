@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <Style src="Style.uss" />
+  <ui:VisualElement name="root" class="root title">
+    <ui:Label text="ちとせ交通配分シミュレーター" class="title__name" />
+    <ui:Label text="限られた運転手とお金で、1年間、千歳のみんなの足を守ろう" class="title__lead" />
+    <ui:VisualElement name="stages" class="row" />
+    <ui:VisualElement class="howto">
+      <ui:Label text="遊び方" class="bold" />
+      <ui:Label text="1. バスの本数、運賃、運転手の時給を決める" />
+      <ui:Label text="2.「1か月進める」を押して、町の結果を見る" />
+      <ui:Label name="goal" />
+    </ui:VisualElement>
+    <ui:Button name="resume" class="button button--main" style="width: 460px;" />
+    <ui:Label name="message" class="title__foot" />
+    <ui:Label text="地図データ © OpenStreetMap contributors (ODbL)　／　TEAM_OKA" class="title__foot" />
+  </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,74 @@
+{
+  "hours": [
+    6,
+    22
+  ],
+  "train_source": "千歳線 ゲーム用簡略ダイヤ（実際の頻度を参考に簡略化・架空化したもの）",
+  "bus_source": "北海道中央バス 2026冬ダイヤ（2026-12-11改正）からの自動転記。元PDFとは未照合",
+  "stations": [
+    {
+      "id": "jr-osatsu",
+      "name": "長都",
+      "trains_per_day": 51,
+      "per_hour": 3.19
+    },
+    {
+      "id": "jr-chitose",
+      "name": "千歳",
+      "trains_per_day": 152,
+      "per_hour": 9.5
+    },
+    {
+      "id": "jr-minami",
+      "name": "南千歳",
+      "trains_per_day": 168,
+      "per_hour": 10.5
+    },
+    {
+      "id": "jr-airport",
+      "name": "新千歳空港",
+      "trains_per_day": 76,
+      "per_hour": 4.75
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-center",
+      "weekday_round_trips": 32.0,
+      "per_hour": 2.0,
+      "round_trip_minutes": 42,
+      "lines": [
+        "桜木線_市役所先回り",
+        "桜木線_北栄先回り",
+        "稲穂団地線_往路"
+      ]
+    },
+    {
+      "id": "area-northwest",
+      "weekday_round_trips": 9.0,
+      "per_hour": 0.56,
+      "round_trip_minutes": 50,
+      "lines": [
+        "みどり台線_往路"
+      ]
+    },
+    {
+      "id": "area-airport",
+      "weekday_round_trips": 21.0,
+      "per_hour": 1.31,
+      "round_trip_minutes": 65,
+      "lines": [
+        "空港発_支笏湖新星市内"
+      ]
+    },
+    {
+      "id": "area-east",
+      "weekday_round_trips": 17.0,
+      "per_hour": 1.06,
+      "round_trip_minutes": 35,
+      "lines": [
+        "東部隊線_往路"
+      ]
+    }
+  ]
+}

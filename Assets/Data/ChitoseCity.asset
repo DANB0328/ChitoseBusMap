@@ -1,0 +1,245 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd417c74f6a00e242813f3029b12f206, type: 3}
+  m_Name: ChitoseCity
+  m_EditorClassIdentifier: Assembly-CSharp::ChitoseGame.CityDefinition
+  turnCount: 12
+  firstMonth: 4
+  serviceStartHour: 6
+  serviceEndHour: 22
+  driversPerVehicle: 2
+  initialBusCount: 12
+  busFare:
+    initialYen: 240
+    minYen: 100
+    maxYen: 500
+  taxiCount: 50
+  taxiFare:
+    initialYen: 740
+    minYen: 500
+    maxYen: 1000
+  initialBusWagePerHour: 1500
+  initialTaxiWagePerHour: 1500
+  initialFundsYen: 100000000
+  playerCanChangeWage: 1
+  minWagePerHour: 1200
+  maxWagePerHour: 2000
+  simulation:
+    daysPerMonth: 30
+    passScore: 60
+    busShare: 0.7
+    taxiShare: 0.35
+    arrivalShare: 0.25
+    busCapacity: 60
+    peakFactor: 2
+    taxiTripsPerDay: 20
+    goodWaitMinutes: 5
+    badWaitMinutes: 30
+    loyaltyChange: 0.05
+    marketWage: 1600
+    leaveRatePer100Yen: 0.03
+    busFareYield: 0.7
+    taxiExtraYen: 700
+    driverHoursPerMonth: 168
+    busCostPerTrip: 2500
+    busCostPerMonth: 300000
+    taxiCostPerMonth: 250000
+  areas:
+  - id: area-center
+    displayName: "\u5E02\u8857\u5730"
+    latitude: 42.8265
+    longitude: 141.651
+    roundTripMinutes: 42
+    initialBusesPerHour: 2
+    maxBusesPerHour: 8
+    dailyTrips: 2200
+    idealBusesPerHour: 5
+    monthlyGrowth: 0
+    note: "\u6700\u521D\u306E\u672C\u6570\u30681\u5468\u306E\u6642\u9593\u306F\u4E2D\u592E\u30D0\u30B9\u306E\u5E73\u65E5\u30C0\u30A4\u30E4\u304B\u3089\uFF081\u672C\u672A\u6E80\u306F\u5207\u308A\u4E0A\u3052\uFF09\u3002\u4E2D\u5FC3\u306E\u4F4D\u7F6E\u30FB\u4EBA\u6570\u306F\u4EEE\u306E\u5024"
+  - id: area-northwest
+    displayName: "\u5317\u897F\u90E8\uFF08\u9577\u90FD\u30FB\u5317\u4FE1\u6FC3\uFF09"
+    latitude: 42.845
+    longitude: 141.633
+    roundTripMinutes: 50
+    initialBusesPerHour: 1
+    maxBusesPerHour: 6
+    dailyTrips: 1100
+    idealBusesPerHour: 3
+    monthlyGrowth: 0
+    note: "\u6700\u521D\u306E\u672C\u6570\u30681\u5468\u306E\u6642\u9593\u306F\u4E2D\u592E\u30D0\u30B9\u306E\u5E73\u65E5\u30C0\u30A4\u30E4\u304B\u3089\uFF081\u672C\u672A\u6E80\u306F\u5207\u308A\u4E0A\u3052\uFF09\u3002\u4E2D\u5FC3\u306E\u4F4D\u7F6E\u30FB\u4EBA\u6570\u306F\u4EEE\u306E\u5024"
+  - id: area-airport
+    displayName: "\u7A7A\u6E2F\u30FB\u7F8E\u3005"
+    latitude: 42.792
+    longitude: 141.685
+    roundTripMinutes: 65
+    initialBusesPerHour: 1
+    maxBusesPerHour: 6
+    dailyTrips: 750
+    idealBusesPerHour: 3
+    monthlyGrowth: 0.03
+    note: "\u6700\u521D\u306E\u672C\u6570\u30681\u5468\u306E\u6642\u9593\u306F\u4E2D\u592E\u30D0\u30B9\u306E\u5E73\u65E5\u30C0\u30A4\u30E4\u304B\u3089\uFF081\u672C\u672A\u6E80\u306F\u5207\u308A\u4E0A\u3052\uFF09\u3002\u4E2D\u5FC3\u306E\u4F4D\u7F6E\u30FB\u4EBA\u6570\u306F\u4EEE\u306E\u5024"
+  - id: area-east
+    displayName: "\u6771\u90E8\u30FB\u90CA\u5916\uFF08\u6771\u5343\u6B73\uFF09"
+    latitude: 42.86
+    longitude: 141.72
+    roundTripMinutes: 35
+    initialBusesPerHour: 1
+    maxBusesPerHour: 3
+    dailyTrips: 150
+    idealBusesPerHour: 2
+    monthlyGrowth: 0
+    note: "\u6700\u521D\u306E\u672C\u6570\u30681\u5468\u306E\u6642\u9593\u306F\u4E2D\u592E\u30D0\u30B9\u306E\u5E73\u65E5\u30C0\u30A4\u30E4\u304B\u3089\uFF081\u672C\u672A\u6E80\u306F\u5207\u308A\u4E0A\u3052\uFF09\u3002\u4E2D\u5FC3\u306E\u4F4D\u7F6E\u30FB\u4EBA\u6570\u306F\u4EEE\u306E\u5024"
+  stations:
+  - id: jr-osatsu
+    facilityId: station-osatsu
+    trainsPerDay: 51
+    arrivalChance: 0.3
+    minArrivals: 1
+    maxArrivals: 5
+    note: "\u672C\u6570\u306F\u30B2\u30FC\u30E0\u7528\u7C21\u7565\u30C0\u30A4\u30E4\u304B\u3089\u3002\u78BA\u7387\u3068\u4EBA\u6570\u306F\u4EEE\u306E\u5024"
+  - id: jr-chitose
+    facilityId: station-chitose
+    trainsPerDay: 152
+    arrivalChance: 0.8
+    minArrivals: 2
+    maxArrivals: 15
+    note: "\u672C\u6570\u306F\u30B2\u30FC\u30E0\u7528\u7C21\u7565\u30C0\u30A4\u30E4\u304B\u3089\u3002\u78BA\u7387\u3068\u4EBA\u6570\u306F\u4EEE\u306E\u5024"
+  - id: jr-minami
+    facilityId: station-minami
+    trainsPerDay: 168
+    arrivalChance: 0.5
+    minArrivals: 1
+    maxArrivals: 8
+    note: "\u672C\u6570\u306F\u30B2\u30FC\u30E0\u7528\u7C21\u7565\u30C0\u30A4\u30E4\u304B\u3089\u3002\u78BA\u7387\u3068\u4EBA\u6570\u306F\u4EEE\u306E\u5024"
+  - id: jr-airport
+    facilityId: station-airport
+    trainsPerDay: 76
+    arrivalChance: 0.9
+    minArrivals: 5
+    maxArrivals: 30
+    note: "\u672C\u6570\u306F\u30B2\u30FC\u30E0\u7528\u7C21\u7565\u30C0\u30A4\u30E4\u304B\u3089\u3002\u78BA\u7387\u3068\u4EBA\u6570\u306F\u4EEE\u306E\u5024"
+  facilities:
+  - id: airport
+    displayName: "\u65B0\u5343\u6B73\u7A7A\u6E2F"
+    areaId: area-airport
+    type: 0
+    latitude: 42.786787
+    longitude: 141.6829598
+    source: OpenStreetMap
+  - id: station-osatsu
+    displayName: "\u9577\u90FD\u99C5"
+    areaId: area-northwest
+    type: 1
+    latitude: 42.8523649
+    longitude: 141.6227162
+    source: OpenStreetMap
+  - id: station-chitose
+    displayName: "\u5343\u6B73\u99C5"
+    areaId: area-center
+    type: 1
+    latitude: 42.8282573
+    longitude: 141.6518556
+    source: OpenStreetMap
+  - id: station-minami
+    displayName: "\u5357\u5343\u6B73\u99C5"
+    areaId: area-airport
+    type: 1
+    latitude: 42.8085307
+    longitude: 141.6749514
+    source: OpenStreetMap
+  - id: station-airport
+    displayName: "\u65B0\u5343\u6B73\u7A7A\u6E2F\u99C5"
+    areaId: area-airport
+    type: 1
+    latitude: 42.7878079
+    longitude: 141.6808693
+    source: OpenStreetMap
+  - id: hotel
+    displayName: "\u30DB\u30C6\u30EB"
+    areaId: area-center
+    type: 2
+    latitude: 42.82498
+    longitude: 141.64904
+    source: OpenStreetMap
+  - id: hospital-city
+    displayName: "\u5E02\u6C11\u75C5\u9662"
+    areaId: area-northwest
+    type: 3
+    latitude: 42.84361
+    longitude: 141.63841
+    source: "\u56FD\u571F\u5730\u7406\u9662 \u4F4F\u6240\u691C\u7D22"
+  - id: hospital-first
+    displayName: "\u7B2C\u4E00\u75C5\u9662"
+    areaId: area-center
+    type: 3
+    latitude: 42.820576
+    longitude: 141.648682
+    source: "\u56FD\u571F\u5730\u7406\u9662 \u4F4F\u6240\u691C\u7D22"
+  - id: shop-aeon
+    displayName: "\u30A4\u30AA\u30F3"
+    areaId: area-center
+    type: 4
+    latitude: 42.829
+    longitude: 141.64827
+    source: "\u56FD\u571F\u5730\u7406\u9662 \u4F4F\u6240\u691C\u7D22"
+  - id: shop-super
+    displayName: "\u30B9\u30FC\u30D1\u30FC"
+    areaId: area-northwest
+    type: 4
+    latitude: 42.84539
+    longitude: 141.64216
+    source: OpenStreetMap
+  - id: rapidus
+    displayName: "\u30E9\u30D4\u30C0\u30B9"
+    areaId: area-airport
+    type: 5
+    latitude: 42.7866449
+    longitude: 141.7069727
+    source: OpenStreetMap
+  - id: base-air
+    displayName: "\u5343\u6B73\u57FA\u5730"
+    areaId: area-airport
+    type: 6
+    latitude: 42.80363
+    longitude: 141.65067
+    source: "\u56FD\u571F\u5730\u7406\u9662 \u4F4F\u6240\u691C\u7D22"
+  - id: base-east
+    displayName: "\u6771\u5343\u6B73\u99D0\u5C6F\u5730"
+    areaId: area-east
+    type: 6
+    latitude: 42.83422
+    longitude: 141.70647
+    source: "\u56FD\u571F\u5730\u7406\u9662 \u4F4F\u6240\u691C\u7D22"
+  - id: base-north
+    displayName: "\u5317\u5343\u6B73\u99D0\u5C6F\u5730"
+    areaId: area-northwest
+    type: 6
+    latitude: 42.82701
+    longitude: 141.62194
+    source: "\u56FD\u571F\u5730\u7406\u9662 \u4F4F\u6240\u691C\u7D22"
+  - id: salmon-park
+    displayName: "\u30B5\u30FC\u30E2\u30F3\u30D1\u30FC\u30AF"
+    areaId: area-center
+    type: 7
+    latitude: 42.83281
+    longitude: 141.65919
+    source: "\u56FD\u571F\u5730\u7406\u9662 \u4F4F\u6240\u691C\u7D22"
+  stages:
+  - id: stage-1
+    displayName: "\u30B9\u30C6\u30FC\u30B81"
+    assist: 0
+  - id: stage-2
+    displayName: "\u30B9\u30C6\u30FC\u30B82"
+    assist: 1
+  - id: stage-3
+    displayName: "\u30B9\u30C6\u30FC\u30B83"
+    assist: 2
